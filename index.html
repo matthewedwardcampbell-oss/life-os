@@ -739,6 +739,59 @@ html{zoom:1.5;overflow-x:hidden}
 #learn .srs-q .l{font-size:11px;color:var(--ink-dim)}
 #learn .srs-sp,#learn .srs-b{background:var(--sky-2);border:1px solid var(--sky-3);color:var(--ink);border-radius:99px;padding:8px 18px;font-size:14px;cursor:pointer}
 </style>
+  <style>
+#learn .wd-modes{display:flex;justify-content:center;gap:26px;margin:4px 0 8px}
+#learn .wd-m{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;opacity:.55}
+#learn .wd-m.on{opacity:1}
+#learn .wd-m .o{width:52px;height:52px;border-radius:50%;background:var(--sky-1);border:3px solid var(--sky-3);display:flex;align-items:center;justify-content:center;font-size:22px}
+#learn .wd-m.on .o{border-color:var(--purple-lt);box-shadow:0 0 14px rgba(138,111,212,.45)}
+#learn .wd-m .l{font-size:11px;font-weight:600}
+#learn .wd-stat{text-align:center;font-size:11px;color:var(--ink-dim);margin-bottom:8px}
+#learn .wd-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#learn .wd-t{font-size:11px;padding:4px 11px;border-radius:99px;background:var(--sky-1);border:1px solid var(--sky-3);color:var(--ink-dim);cursor:pointer}
+#learn .wd-t.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+#learn .wd-lat{display:flex;flex-direction:column;align-items:center;margin:4px 0 10px}
+#learn .wd-rw{display:flex;gap:3px;justify-content:center;margin-top:-5px}
+#learn .wd-rw:first-child{margin-top:0}
+#learn .wd-c{width:50px;height:50px;border-radius:50%;padding:3px;box-sizing:border-box;cursor:pointer;flex:none}
+#learn .wd-c:active{transform:scale(.92)}
+#learn .wd-ci{width:100%;height:100%;border-radius:50%;background:var(--sky-1);display:flex;align-items:center;justify-content:center;text-align:center;font-size:8.5px;line-height:1.05;font-weight:600;padding:2px;box-sizing:border-box;position:relative;word-break:break-word}
+#learn .wd-ci.new{color:var(--ink-faint)}
+#learn .wd-ci i{position:absolute;bottom:-1px;right:-1px;font-style:normal;font-size:9px;background:var(--good);color:#12162a;border-radius:50%;width:13px;height:13px;display:flex;align-items:center;justify-content:center}
+#learn .wd-acts{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0}
+#learn .wd-add{margin-top:12px;background:var(--sky-1);border:1px solid var(--sky-2);border-radius:14px;padding:10px 12px}
+#learn .wd-row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+#learn .wd-in{background:var(--sky-0);border:1px solid var(--sky-3);color:var(--ink);border-radius:99px;padding:10px 16px;font-size:16px;text-align:center;width:100%;box-sizing:border-box;margin-top:10px}
+#learn .wd-in.sm{font-size:13px;padding:8px 12px;margin-top:0;width:50%}
+#learn .wd-stages{display:flex;justify-content:center;gap:12px;margin:2px 0 12px}
+#learn .wd-sw{display:flex;flex-direction:column;align-items:center;gap:3px}
+#learn .wd-sw .l{font-size:9px;color:var(--ink-dim)}
+#learn .wd-sc{width:32px;height:32px;border-radius:50%;background:var(--sky-1);border:2px solid var(--sky-3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer}
+#learn .wd-sc.on{border-color:var(--purple-lt);box-shadow:0 0 10px rgba(138,111,212,.5)}
+#learn .wd-sc.ok{border-color:var(--good);color:var(--good)}
+#learn .wd-sc.lk{opacity:.35;cursor:default}
+#learn #wd-host{text-align:center;min-height:220px}
+#learn .wd-en{font-family:'Fraunces',serif;font-size:26px;font-weight:600;margin:6px 0;line-height:1.2}
+#learn .wd-es{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--amber);margin:6px 0}
+#learn .wd-sub{font-size:12px;color:var(--ink-dim);margin:4px 0}
+#learn .wd-hint{font-size:18px;letter-spacing:2px;color:var(--ink-faint);margin:8px 0}
+#learn .wd-opts{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:12px}
+#learn .wd-o{width:86%;max-width:260px;background:var(--sky-1);border:2px solid var(--sky-3);color:var(--ink);border-radius:99px;padding:11px 14px;font-size:15px;cursor:pointer}
+#learn .wd-o.ok{border-color:var(--good);background:rgba(122,201,160,.15)}
+#learn .wd-o.bad{border-color:#e07a7a;opacity:.55}
+#learn .wd-fb{min-height:22px;font-size:13px;color:var(--ink-dim);margin-top:10px}
+#learn .wd-fb b{color:var(--amber)}
+#learn .wd-sent{font-family:'Fraunces',serif;font-size:19px;line-height:1.35;margin:10px 4px 4px}
+#learn .wd-blank{display:inline-block;border-bottom:2px solid var(--amber);min-width:44px}
+#learn .wd-trans{font-size:12px;color:var(--ink-dim);margin-bottom:4px}
+#learn .wd-zoom{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+#learn .wd-sp{width:14px}
+#learn .wd-l{width:44px;height:44px;border-radius:50%;background:var(--sky-1);border:2px solid var(--sky-3);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:24px;font-weight:600;cursor:pointer;transition:transform .2s}
+#learn .wd-l:active{transform:scale(1.15)}
+#learn .wd-l.ok{border-color:var(--good);color:var(--amber);transform:scale(1.18)}
+#learn .wd-l.bad{border-color:#e07a7a}
+#learn .wd-nx{display:flex;justify-content:center;margin-top:14px;min-height:40px}
+</style>
   <div class="view" id="learn">
     <div class="l-screen on" id="lrn-main">
       <div class="l-top"><div class="l-gcirc">📚</div><div><h2 class="l-h">Learning</h2><div class="l-sub">Knowledge kept as tithes — structured to learn from and to train a channel on.</div></div></div>
@@ -831,6 +884,16 @@ GLOSSARY
     <div class="l-screen" id="lrn-srs-run">
       <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-srs')">←</div><div><div class="l-bt" id="srs-rt"></div><div class="l-bs" id="srs-rs"></div></div></div>
       <div id="srs-run"></div>
+    </div>
+
+    <div class="l-screen" id="lrn-es">
+      <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-srs')">←</div><div><div class="l-bt">🇪🇸 Spanish</div><div class="l-bs">word library · education &amp; flow</div></div></div>
+      <div id="es-body"></div>
+    </div>
+
+    <div class="l-screen" id="lrn-esw">
+      <div class="l-bar"><div class="l-back" onclick="wdBack()">←</div><div><div class="l-bt" id="esw-t"></div><div class="l-bs" id="esw-s"></div></div></div>
+      <div id="esw-body"></div>
     </div>
 
     <div class="l-screen" id="lrn-soon">
@@ -4054,7 +4117,7 @@ document.getElementById('fnSync').onclick=()=>{ if(gcalState!=='loading') syncGc
 (function(){ const t=document.getElementById('dialToggle'), c=document.getElementById('fnGlance');
   let open=true; t.onclick=()=>{ open=!open; c.style.display=open?'block':'none'; t.textContent=(open?'▾':'▸')+' the fortnight at a glance'; };
 })();
-function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);if(id==='lrn-srs'&&window.srsHome)srsHome();}
+function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);if(id==='lrn-srs'&&window.srsHome)srsHome();if(id==='lrn-es'&&window.wdHub)wdHub();}
 function activeView(){const on=document.querySelector('.view.on');return on?on.id:'hub';}
 document.getElementById('addbtn').onclick=()=>{
   const v=activeView();
@@ -4155,6 +4218,7 @@ const DECKS=[
 const POS={es:[50,12],sv:[88,50],ko:[50,88],zh:[12,50]};
 function ld(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.cards)return r;}catch(e){}return{xp:0,streak:0,last:'',days:{},cards:{},nw:{}};}
 let P=ld();
+P.words=P.words||{};P.custom=P.custom||[];P.unlocked=P.unlocked||{};P.mode=P.mode||'edu';P.grp=P.grp||'core';
 function sv(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
 const ymd=d=>d.toLocaleDateString('en-CA');
 const today=()=>ymd(new Date());
@@ -4175,12 +4239,15 @@ function fmt(s,q){if(q===0)return'1m';const n=sched(s,q).iv;return n>=30?Math.ro
 const $=id=>document.getElementById(id);
 let run=null;
 
+function award(g){const t=today();P.xp+=g;P.days[t]=(P.days[t]||0)+1;
+  if(P.last!==t){const y=ymd(new Date(Date.now()-DAY));P.streak=(P.last===y)?P.streak+1:1;P.last=t;}}
+window.SRS={get:()=>P,sv:sv,sched:sched,award:award};
 window.srsHome=function(){
   const L=lvl(P.xp),cur=40*(L-1)*(L-1),nx=40*L*L,pct=Math.min(1,(P.xp-cur)/(nx-cur));
   const R=50,C=2*Math.PI*R,td=P.days[today()]||0,st=shownStreak();
   let h='<div class="srs-ring"><div class="srs-hub"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="'+R+'" fill="var(--sky-1)" stroke="var(--sky-2)" stroke-width="6"/><circle cx="56" cy="56" r="'+R+'" fill="none" stroke="var(--purple)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="in"><span class="mono">MEC<sup>III</sup></span><small>Level '+L+'</small></div></div>';
-  DECKS.forEach(d=>{const p=POS[d.k],n=d.lock?0:dueCount(d);
-    h+='<div class="srs-d'+(d.lock?' lock':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"'+(d.lock?'':' onclick="srsStart(\''+d.k+'\')"')+'><div class="c" style="border-color:'+d.c+'">'+(d.lock?'🔒':d.i)+(n?'<span class="b">'+n+'</span>':'')+'</div><div class="n">'+d.n+'</div></div>';});
+  DECKS.forEach(d=>{const lk=d.lock&&!(P.unlocked&&P.unlocked[d.k]),p=POS[d.k],n=lk?0:dueCount(d)+(d.k==='es'&&window.wdDue?wdDue():0);
+    h+='<div class="srs-d'+(lk?' lock':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"'+(lk?'':' onclick="'+(d.k==='es'?"lrnGo('lrn-es')":"srsStart('"+d.k+"')")+'"')+'><div class="c" style="border-color:'+d.c+'">'+(lk?'🔒':d.i)+(n?'<span class="b">'+n+'</span>':'')+'</div><div class="n">'+d.n+'</div></div>';});
   h+='</div><div class="srs-stats"><span>Today '+td+'/'+GOAL+(td>=GOAL?' ✨':'')+'</span><span>🔥 '+st+' day'+(st===1?'':'s')+'</span><span>'+P.xp+' XP</span></div>';
   h+='<div class="l-lead" style="max-width:340px;margin:0 auto"><b>Path to the Paracosm.</b> '+(nx-P.xp)+' XP to Level '+(L+1)+'. New cards are capped at '+NEW_PER_DAY+' a day so it stays calm — the badge on a circle is how many are ready.</div>';
   $('srs-home').innerHTML=h;
@@ -4196,7 +4263,7 @@ function show(){
   const box=$('srs-run');
   if(!run.q.length){
     const L=lvl(P.xp);
-    box.innerHTML='<div class="srs-card"><div><div style="font-size:34px">✨</div><div class="t">'+(run.done?'Session done':'All caught up')+'</div><div class="s">'+(run.done?run.done+' cards · +'+run.xp+' XP · Level '+L:'Nothing due right now. Come back later.')+'</div></div></div><div class="srs-go"><button class="srs-b" onclick="lrnGo(\'lrn-srs\')">Back</button></div>';
+    box.innerHTML='<div class="srs-card"><div><div style="font-size:34px">✨</div><div class="t">'+(run.done?'Session done':(run.d.cards.length?'All caught up':'Unlocked'))+'</div><div class="s">'+(run.done?run.done+' cards · +'+run.xp+' XP · Level '+L:(run.d.cards.length?'Nothing due right now. Come back later.':'The first 25 words are coming.'))+'</div></div></div><div class="srs-go"><button class="srs-b" onclick="lrnGo(\'lrn-srs\')">Back</button></div>';
     $('srs-rs').textContent='';return;}
   const c=run.q[0];run.flip=false;
   $('srs-rs').textContent=run.q.length+' left';
@@ -4218,9 +4285,7 @@ window.srsRate=function(q){
   if(!run||!run.flip||!run.q.length)return;run.flip=false;const c=run.q.shift(),t=today();
   if(!P.cards[c.id])P.nw[t]=(P.nw[t]||0)+1;
   P.cards[c.id]=sched(P.cards[c.id],q);
-  const g=[2,5,10,15][q];P.xp+=g;run.xp+=g;run.done++;
-  P.days[t]=(P.days[t]||0)+1;
-  if(P.last!==t){const y=ymd(new Date(Date.now()-DAY));P.streak=(P.last===y)?P.streak+1:1;P.last=t;}
+  const g=[2,5,10,15][q];award(g);run.xp+=g;run.done++;
   if(q===0)run.q.splice(Math.min(3,run.q.length),0,c);
   sv();show();
 };
@@ -4229,6 +4294,222 @@ document.addEventListener('keydown',e=>{
   if(e.key===' '||e.key==='Enter'){e.preventDefault();srsFlip();}
   else if('1234'.indexOf(e.key)>-1&&e.key)srsRate(+e.key-1);
 });
+})();
+</script>
+<script>
+/* Spanish word library — Education mode (guided stages) + Flow mode (spaced reps, unlocks next language) */
+(function(){
+const S=window.SRS;if(!S)return;
+const $=id=>document.getElementById(id);
+const P=()=>S.get();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stripA=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=s=>stripA(String(s).toLowerCase()).replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const GROUPS=[['core','Core 25'],['lifeos','Life OS'],['para','Paracosm'],['mine','Mine']];
+const NEW_WORDS=5,UNLOCK_PCT=.8;
+/* [label, English prompt, Spanish, [sentence with ___, answer, English]?, [phrase, meaning]?] */
+const RAW={
+core:[
+['of/from','of / from','de',['La casa ___ Matthew es azul.','de',"Matthew's house is blue."],['de nada',"you're welcome"]],
+['the (f)','the (feminine)','la',['___ casa es grande.','La','The house is big.'],['la verdad','the truth / honestly']],
+['that','that / which','que',['Creo ___ es verdad.','que','I think (that) it is true.'],['ya que','since / given that']],
+['the (m)','the (masculine)','el',['___ perro come pan.','El','The dog eats bread.'],['el otro día','the other day']],
+['in/on/at','in / on / at','en',['Estoy ___ casa.','en','I am at home.'],['en serio','seriously']],
+['and','and','y',['Pan ___ agua.','y','Bread and water.']],
+['to/at','to / at','a',['Voy ___ la tienda.','a','I am going to the store.'],['a ver',"let's see"]],
+['the (m pl)','the (masculine plural)','los',['___ niños juegan.','Los','The children play.']],
+['self','himself / herself (reflexive "se")','se',['Ella ___ llama Ana.','se','Her name is Ana. (She calls herself Ana.)'],['se me olvidó','I forgot (it slipped my mind)']],
+['of the','of the (de + el)','del',['El libro ___ profesor es nuevo.','del',"The teacher's book is new."],['del todo','completely / at all']],
+['the (f pl)','the (feminine plural)','las',['___ casas son grandes.','Las','The houses are big.']],
+['a (m)','a / an (masculine)','un',['Tengo ___ perro.','un','I have a dog.'],['un poco','a little']],
+['for/by','for / by / through','por',['Gracias ___ todo.','por','Thanks for everything.'],['por si acaso','just in case']],
+['with','with','con',['Café ___ leche, por favor.','con','Coffee with milk, please.'],['con gusto','with pleasure / gladly']],
+['no/not','no / not','no',['Yo ___ entiendo nada.','no',"I don't understand anything."],['no pasa nada',"it's no big deal"]],
+['a (f)','a / an (feminine)','una',['Quiero ___ manzana.','una','I want an apple.'],['una vez','once']],
+['his/her','his / her / their','su',['Es ___ casa.','su',"It's his/her house."]],
+['for/to','for / in order to','para',['Esto es ___ ti.','para','This is for you.'],['para nada','not at all']],
+['is','is','es',['Ella ___ amable.','es','She is kind.'],['es que…',"it's just that… (an explanation)"]],
+['to the','to the (a + el)','al',['Voy ___ mercado.','al',"I'm going to the market."],['al final','in the end']],
+['it','it / the (neuter)','lo',['No ___ sé.','lo',"I don't know (it)."],['lo siento',"I'm sorry"]],
+['like/as','like / as','como',['Es ___ mi hermano.','como','He is like my brother.'],['como sea','whatever']],
+['more','more','más',['Quiero ___ agua.','más','I want more water.'],['más o menos','so-so / more or less']],
+['but','but','pero',['Quiero ir, ___ no puedo.','pero',"I want to go, but I can't."],['pero bueno','anyway / well then']],
+['their (pl)','his / her / their (plural things)','sus',['___ amigos son amables.','Sus','His/her friends are kind.']]
+],
+lifeos:[
+['fortnight','fortnight','quincena'],['clients','clients','clientes'],['finances','finances','finanzas'],['tower','tower','torre'],
+['ideas','ideas','ideas'],['learn','to learn','aprender',['Quiero ___ español.','aprender','I want to learn Spanish.']],
+['gym','gym','gimnasio'],['food','food / meal','comida',['La ___ está lista.','comida','The food is ready.']],
+['games','games','juegos'],['circle','circle','círculo',['El ___ es redondo.','círculo','The circle is round.']],
+['sky','sky','cielo'],['map','map','mapa'],['lists','lists','listas'],['home','home / house','casa'],
+['day','day','día',['Hoy es un buen ___.','día','Today is a good day.'],['buenos días','good morning']],
+['session','session','sesión',['La ___ dura una hora.','sesión','The session lasts an hour.']],
+['massage','massage','masaje',['Quiero un ___.','masaje','I want a massage.']],
+['phone','telephone','teléfono'],['music','music','música',['Me gusta la ___.','música','I like music.']],['number','number','número']
+],
+para:[
+['fleet','fleet','flota',['La ___ navega por el mar.','flota','The fleet sails across the sea.']],
+['hive','hive','colmena',['La ___ crece cada día.','colmena','The hive grows every day.']],
+['ocean','ocean','océano'],['faction','faction','facción'],
+['kingdom','kingdom','reino',['El ___ es grande.','reino','The kingdom is big.']],
+['star','star','estrella',['Una ___ brilla en el cielo.','estrella','A star shines in the sky.'],['estrella fugaz','shooting star']],
+['world','world','mundo',['Todo el ___ lo sabe.','mundo','Everyone knows it.'],['todo el mundo','everyone']],
+['wheel','wheel','rueda'],['knowledge','knowledge','conocimiento'],
+['god','god','dios',['Un ___ vive en el cielo.','dios','A god lives in the sky.'],['Dios mío','my God / oh my goodness']],
+['wisdom','wisdom','sabiduría'],['council','council','consejo'],
+['war','war','guerra',['La ___ termina hoy.','guerra','The war ends today.']],
+['mother','mother','madre',['Mi ___ es sabia.','madre','My mother is wise.']],
+['family','family','familia',['La ___ siempre está contigo.','familia','Family is always with you.']],
+['strength','strength','fuerza',null,['con fuerza','strongly / with force']],
+['code','code','código',['Sigo el ___ de honor.','código','I follow the code of honor.']],
+['season','season','estación',['El invierno es una ___.','estación','Winter is a season.']],
+['player','player','jugador',['El ___ gana.','jugador','The player wins.']],
+['city','city','ciudad',['La ___ es grande.','ciudad','The city is big.']]
+]};
+const WORDS0=[];
+Object.keys(RAW).forEach(g=>RAW[g].forEach((r,i)=>WORDS0.push({id:g+i,g:g,lab:r[0],en:r[1],es:r[2],s:r[3]||null,c:r[4]||null})));
+const allWords=()=>WORDS0.concat((P().custom||[]).map(x=>({id:x.id,g:'mine',lab:x.en.slice(0,10),en:x.en,es:x.es,s:null,c:null})));
+const find=id=>allWords().find(w=>w.id===id);
+const stagesOf=w=>[1,2,3].concat(w.s?[4]:[],w.c?[5]:[]);
+const cid=(w,st)=>'w:'+w.id+':'+st;
+const rep=(w,st)=>(P().cards[cid(w,st)]||{rep:0}).rep||0;
+const unl=(w,st)=>{const a=stagesOf(w),i=a.indexOf(st);return i===0||rep(w,a[i-1])>=1;};
+const mastered=w=>stagesOf(w).every(st=>rep(w,st)>=3);
+const prog=w=>{const a=stagesOf(w);return a.filter(st=>rep(w,st)>=1).length/a.length;};
+const met=w=>!!(P().words[w.id]||{}).met;
+function rec(w,st,ok){
+  const p=P(),id=cid(w,st),c=p.cards[id];let g;
+  if(ok&&c&&c.due>Date.now()){g=3;}else{p.cards[id]=S.sched(c,ok?2:0);g=ok?[10,12,14,16,16][st-1]:2;}
+  S.award(g);p.words[w.id]=p.words[w.id]||{};p.words[w.id].met=1;S.sv();return g;}
+const coreList=()=>WORDS0.filter(w=>w.g==='core');
+const coreMastered=()=>coreList().filter(mastered).length;
+function checkUnlock(){const p=P();let fresh=false;
+  if(!p.unlocked.ko&&coreMastered()>=Math.ceil(coreList().length*UNLOCK_PCT)){p.unlocked.ko=true;fresh=true;S.sv();}return fresh;}
+function dist(w,n,fn){
+  let pool=shuf(allWords().filter(x=>x.id!==w.id&&fn(x)));
+  pool=pool.sort((a,b)=>(b.g===w.g)-(a.g===w.g));
+  const out=[],seen={};seen[norm(fn(w))]=1;
+  for(const x of pool){const v=fn(x),k=norm(v);if(seen[k])continue;
+    if((norm(fn(w))==='su'&&k==='sus')||(norm(fn(w))==='sus'&&k==='su'))continue;
+    seen[k]=1;out.push(v);if(out.length>=n)break;}
+  return out;}
+function pick(h,opts,correct,fin,after){
+  const box=h.querySelector('.wd-opts'),fb=h.querySelector('.wd-fb');let miss=false,done=false;
+  opts.forEach(o=>{const b=document.createElement('button');b.className='wd-o';b.textContent=o;
+    b.onclick=()=>{if(done)return;
+      if(o===correct){done=true;b.classList.add('ok');fb.innerHTML='✓ '+(after?after():'');fin(!miss);}
+      else{miss=true;b.classList.add('bad');b.disabled=true;fb.textContent='Not that one — try again';}};
+    box.appendChild(b);});}
+const EX={
+1:function(h,w,fin){
+  h.innerHTML='<div class="wd-en">'+esc(w.en)+'</div><div class="wd-sub">tap the Spanish word</div><div class="wd-opts"></div><div class="wd-fb"></div>';
+  pick(h,shuf([w.es].concat(dist(w,3,x=>x.es))),w.es,fin,()=>{say(w.es);return '<b>'+esc(w.es)+'</b>';});},
+2:function(h,w,fin){
+  const plain=stripA(w.es);let miss=0,done=false;
+  h.innerHTML='<div class="wd-en">'+esc(w.en)+'</div><div class="wd-sub">type it in Spanish — no accents needed</div><div class="wd-hint">'+esc(plain.replace(/[^ ]/g,'_ ').trim())+'</div><input id="wd-in" class="wd-in" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="wd-row"><button class="srs-sp" id="wd-h">🔊</button><button class="srs-b" id="wd-k">Check</button></div><div class="wd-fb"></div>';
+  const inp=$('wd-in'),fb=h.querySelector('.wd-fb');
+  $('wd-h').onclick=()=>say(w.es);
+  const chk=()=>{if(done)return;
+    if(norm(inp.value)===norm(w.es)){done=true;inp.disabled=true;fb.innerHTML='✓ <b>'+esc(w.es)+'</b>';say(w.es);fin(!miss);}
+    else{miss++;fb.textContent=miss>1?'It is “'+w.es+'” — type it to lock it in':'Not quite. It starts with “'+plain[0]+'”';}};
+  $('wd-k').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};setTimeout(()=>{try{inp.focus();}catch(e){}},50);},
+3:function(h,w,fin){
+  const acc=[...w.es.normalize('NFC')],plain=[...stripA(w.es)],idx=[];
+  acc.forEach((ch,i)=>{if(stripA(ch)!==ch)idx.push(i);});
+  let miss=false;
+  if(!idx.length){
+    h.innerHTML='<div class="wd-en">'+esc(plain.join(''))+'</div><div class="wd-sub">does this word carry an accent mark?</div><div class="wd-opts"></div><div class="wd-fb"></div>';
+    pick(h,['No accent','Has an accent'],'No accent',fin,()=>'no accent in “'+esc(w.es)+'”');return;}
+  const found={};
+  h.innerHTML='<div class="wd-sub">zoom in — tap the letter that takes the accent</div><div class="wd-zoom">'+plain.map((ch,i)=>ch===' '?'<span class="wd-sp"></span>':'<div class="wd-l" data-i="'+i+'">'+esc(ch)+'</div>').join('')+'</div><div class="wd-fb"></div>';
+  const fb=h.querySelector('.wd-fb');
+  h.querySelectorAll('.wd-l').forEach(el=>{el.onclick=()=>{const i=+el.dataset.i;if(found[i])return;
+    if(idx.indexOf(i)>-1){found[i]=1;el.textContent=acc[i];el.classList.add('ok');
+      if(Object.keys(found).length===idx.length){fb.innerHTML='✓ <b>'+esc(w.es)+'</b>';say(w.es);fin(!miss);}}
+    else{miss=true;el.classList.add('bad');fb.textContent='No accent on that letter — try another';}};});},
+4:function(h,w,fin){
+  const ans=w.s[1],capd=ans[0]!==ans[0].toLowerCase();
+  const d=dist(w,3,x=>/^[^ ]+$/.test(x.es)?x.es:null).map(v=>capd?v[0].toUpperCase()+v.slice(1):v);
+  h.innerHTML='<div class="wd-sub">fill the blank</div><div class="wd-sent" id="wd-sn">'+esc(w.s[0]).replace('___','<span class="wd-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')+'</div><div class="wd-trans">'+esc(w.s[2])+'</div><div class="wd-opts"></div><div class="wd-fb"></div>';
+  pick(h,shuf([ans].concat(d)),ans,fin,()=>{const full=w.s[0].replace('___',ans);$('wd-sn').textContent=full;say(full);return '';});},
+5:function(h,w,fin){
+  const m=w.c[1],d=dist(w,3,x=>x.c?x.c[1]:null);
+  h.innerHTML='<div class="wd-en">'+esc(w.c[0])+'</div><div class="wd-sub">phrase / colloquialism — what does it mean?</div><div class="wd-row"><button class="srs-sp" id="wd-h">🔊</button></div><div class="wd-opts"></div><div class="wd-fb"></div>';
+  $('wd-h').onclick=()=>say(w.c[0]);say(w.c[0]);
+  pick(h,shuf([m].concat(d)),m,fin,()=>'<b>'+esc(w.c[0])+'</b> = '+esc(m));}
+};
+function meet(h,w,label,cb){
+  h.innerHTML='<div class="wd-sub">meet the word</div><div class="wd-en">'+esc(w.en)+'</div><div class="wd-es">'+esc(w.es)+'</div><div class="wd-row"><button class="srs-sp" id="wd-h">🔊</button></div><div class="wd-nx"><button class="srs-b" id="wd-g">'+label+'</button></div>';
+  $('wd-h').onclick=()=>say(w.es);say(w.es);$('wd-g').onclick=cb;}
+const order=()=>allWords();
+let E=null,F=null;
+/* ---------- Hub ---------- */
+function circ(w){const pr=prog(w),m=mastered(w),col=m?'var(--good)':'var(--purple-lt)';
+  return '<div class="wd-c" onclick="wdOpen(\''+w.id+'\')" style="background:conic-gradient('+col+' '+Math.round(pr*360)+'deg,var(--sky-3) 0)"><div class="wd-ci'+(met(w)?'':' new')+'">'+esc(w.lab)+(m?'<i>✓</i>':'')+'</div></div>';}
+function lattice(list){const rows=[];let i=0,k=0;while(i<list.length){const n=k%2===0?4:5;rows.push(list.slice(i,i+n));i+=n;k++;}
+  return rows.map(r=>'<div class="wd-rw">'+r.map(circ).join('')+'</div>').join('');}
+window.wdHub=function(){
+  F=null;E=null;const p=P(),g=p.grp||'core',list=allWords().filter(w=>w.g===g),cm=coreMastered(),need=Math.ceil(coreList().length*UNLOCK_PCT);
+  checkUnlock();
+  const fq=buildFlow().length;
+  let h='<div class="wd-modes"><div class="wd-m'+(p.mode==='edu'?' on':'')+'" onclick="wdMode(\'edu\')"><div class="o">🎓</div><div class="l">Education</div></div><div class="wd-m'+(p.mode==='flow'?' on':'')+'" onclick="wdMode(\'flow\')"><div class="o">🌊</div><div class="l">Flow</div></div></div>';
+  h+='<div class="wd-stat">Core mastery '+cm+'/'+coreList().length+' · '+(p.unlocked.ko?'Korean unlocked ✨':'Korean unlocks at '+need+' (Flow)')+'</div>';
+  h+='<div class="wd-tabs">'+GROUPS.map(x=>'<span class="wd-t'+(x[0]===g?' on':'')+'" onclick="wdGrp(\''+x[0]+'\')">'+x[1]+'</span>').join('')+'</div>';
+  h+='<div class="wd-lat">'+(list.length?lattice(list):'<div class="wd-sub">No words here yet — add your own below.</div>')+'</div>';
+  h+='<div class="wd-acts">'+(p.mode==='edu'?'<button class="srs-b" onclick="wdNextWord()">Next word →</button>':'<button class="srs-b" onclick="wdFlow()">🌊 Start flow'+(fq?' ('+fq+')':'')+'</button>')+'<button class="srs-sp" onclick="srsStart(\'es\')">💬 Phrases deck</button></div>';
+  h+='<div class="wd-add"><div class="wd-sub">Add a word to your library</div><div class="wd-row"><input id="wa-en" class="wd-in sm" placeholder="English" autocomplete="off"><input id="wa-es" class="wd-in sm" placeholder="Español (with accents)" autocomplete="off"></div><div class="wd-row"><button class="srs-b" onclick="wdAdd()">＋ Add</button></div></div>';
+  h+='<div class="wd-sub" style="text-align:center;margin-top:10px">ring = stages passed · ✓ = mastered · dim = not met yet</div>';
+  $('es-body').innerHTML=h;};
+window.wdMode=function(m){P().mode=m;S.sv();wdHub();};
+window.wdGrp=function(g){P().grp=g;S.sv();wdHub();};
+window.wdAdd=function(){const en=$('wa-en').value.trim(),es=$('wa-es').value.trim();if(!en||!es)return;
+  P().custom.push({id:'m'+Date.now(),en:en,es:es});P().grp='mine';S.sv();wdHub();};
+window.wdNextWord=function(){const l=order();const w=l.find(x=>!met(x))||l.find(x=>!mastered(x));if(w)wdOpen(w.id);};
+window.wdBack=function(){F=null;E=null;lrnGo('lrn-es');};
+/* ---------- Education ---------- */
+window.wdOpen=function(id){const w=find(id);if(!w)return;E={w:w,st:met(w)?stagesOf(w).find(st=>rep(w,st)<1)||1:0};eduRender();lrnGo('lrn-esw');};
+window.wdStage=function(st){if(E&&unl(E.w,st)){E.st=st;eduRender();}};
+const LBL={1:'Tap',2:'Write',3:'Accent',4:'Use',5:'Phrase'};
+function eduRender(){
+  const w=E.w,a=stagesOf(w);
+  $('esw-t').textContent=w.en;$('esw-s').textContent='Education';
+  $('esw-body').innerHTML='<div class="wd-stages">'+a.map(st=>{const ok=rep(w,st)>=1,u=unl(w,st);
+    return '<div class="wd-sw"><div class="wd-sc'+(E.st===st?' on':'')+(ok?' ok':'')+(u?'':' lk')+'"'+(u?' onclick="wdStage('+st+')"':'')+'>'+(ok?'✓':st)+'</div><div class="l">'+LBL[st]+'</div></div>';}).join('')+'</div><div id="wd-host"></div><div class="wd-nx" id="wd-next"></div>';
+  const host=$('wd-host');
+  if(E.st===0){meet(host,w,'Start',()=>{E.st=1;eduRender();});return;}
+  const st=E.st;
+  EX[st](host,w,ok=>{
+    rec(w,st,ok);const last=st===a[a.length-1];
+    $('wd-next').innerHTML='<button class="srs-b" id="wd-n">'+(ok?(last?'Finish ✨':'Next stage →'):'Try again')+'</button>';
+    $('wd-n').onclick=()=>{if(!ok){eduRender();return;}if(last){checkUnlock();wdBack();}else{E.st=a[a.indexOf(st)+1];eduRender();}};});}
+/* ---------- Flow ---------- */
+function buildFlow(){
+  const now=Date.now(),due=[],stageNew=[],fresh=[],p=P();
+  allWords().forEach(w=>{
+    if(!met(w))return;
+    stagesOf(w).forEach(st=>{if(!unl(w,st))return;const c=p.cards[cid(w,st)];
+      if(c){if(c.due<=now)due.push({w:w,st:st,d:c.due});}else stageNew.push({w:w,st:st});});});
+  due.sort((a,b)=>a.d-b.d);
+  const key=new Date().toLocaleDateString('en-CA');p.nwd=p.nwd||{};const used=p.nwd[key]||0;
+  allWords().filter(w=>!met(w)).slice(0,Math.max(0,NEW_WORDS-used)).forEach(w=>{fresh.push({w:w,meet:1});fresh.push({w:w,st:1});});
+  return due.concat(stageNew.slice(0,8),fresh).slice(0,30);}
+window.wdDue=()=>buildFlow().length;
+window.wdFlow=function(){F={q:buildFlow(),done:0,xp:0,ok:0};flowShow();lrnGo('lrn-esw');};
+function flowShow(){
+  $('esw-t').textContent='🌊 Flow';$('esw-s').textContent=F.q.length?F.q.length+' left':'';
+  $('esw-body').innerHTML='<div id="wd-host"></div><div class="wd-nx" id="wd-next"></div>';
+  const host=$('wd-host');
+  if(!F.q.length){
+    const un=checkUnlock();
+    host.innerHTML='<div class="srs-card" style="cursor:default"><div><div style="font-size:34px">'+(F.done?'✨':'🌊')+'</div><div class="t">'+(F.done?'Flow done':'Nothing due')+'</div><div class="s">'+(F.done?F.ok+'/'+F.done+' right · +'+F.xp+' XP':'Meet some words in Education, then come back.')+(un?'<br><br><b style="color:var(--amber)">Korean unlocked ✨</b>':'')+'</div></div></div>';
+    $('wd-next').innerHTML='<button class="srs-b" onclick="wdBack()">Back</button>';return;}
+  const it=F.q[0],adv=ok=>{const x=F.q.shift();if(!ok)F.q.splice(Math.min(3,F.q.length),0,x);flowShow();};
+  if(it.meet){meet(host,it.w,'Got it',()=>{const p=P(),key=new Date().toLocaleDateString('en-CA');p.nwd=p.nwd||{};p.nwd[key]=(p.nwd[key]||0)+1;p.words[it.w.id]=p.words[it.w.id]||{};p.words[it.w.id].met=1;S.sv();F.q.shift();flowShow();});return;}
+  EX[it.st](host,it.w,ok=>{const g=rec(it.w,it.st,ok);F.done++;F.xp+=g;if(ok)F.ok++;
+    if(ok){setTimeout(()=>adv(true),800);}
+    else{$('wd-next').innerHTML='<button class="srs-b" id="wd-n">Next</button>';$('wd-n').onclick=()=>adv(false);}});}
 })();
 </script>
 </body>
