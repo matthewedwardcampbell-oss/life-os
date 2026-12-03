@@ -712,13 +712,40 @@ html{zoom:1.5;overflow-x:hidden}
   #learn .l-fill{font-size:11px;color:var(--purple-lt);background:rgba(138,111,212,.1);border:1px dashed rgba(138,111,212,.4);border-radius:10px;padding:8px 10px;margin-top:4px}
   #learn .l-lead{background:rgba(132,184,202,.08);border:1px solid rgba(132,184,202,.25);border-radius:12px;padding:11px 13px;font-size:12px;color:var(--ink-dim);line-height:1.6}#learn .l-lead b{color:var(--ink)}
   </style>
+  <style>
+#learn .srs-ring{position:relative;width:250px;height:250px;margin:6px auto 0}
+#learn .srs-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px}
+#learn .srs-hub svg{width:112px;height:112px;transform:rotate(-90deg);display:block}
+#learn .srs-hub .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#learn .srs-hub .mono{font-family:'Fraunces',serif;font-weight:700;font-size:16px;line-height:1}
+#learn .srs-hub small{font-size:10px;color:var(--ink-dim);margin-top:3px}
+#learn .srs-d{position:absolute;transform:translate(-50%,-50%);width:84px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center}
+#learn .srs-d:active{transform:translate(-50%,-50%) scale(.93)}
+#learn .srs-d.lock{opacity:.45;cursor:default}
+#learn .srs-d .c{width:62px;height:62px;border-radius:50%;background:var(--sky-1);border:3px solid;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative}
+#learn .srs-d .c .b{position:absolute;bottom:-4px;right:-6px;background:var(--purple);color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 6px}
+#learn .srs-d .n{font-size:11px;font-weight:600}
+#learn .srs-stats{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--ink-dim);margin:26px 0 10px}
+#learn .srs-card{width:240px;height:240px;border-radius:50%;margin:8px auto 0;background:var(--sky-1);border:2px solid var(--sky-3);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;cursor:pointer;box-sizing:border-box}
+#learn .srs-card .t{font-family:'Fraunces',serif;font-size:20px;font-weight:600;line-height:1.25;word-break:break-word}
+#learn .srs-card .t.sm{font-size:13px}
+#learn .srs-card .t.ans{color:var(--amber)}
+#learn .srs-card .s{font-size:11px;color:var(--ink-faint);margin-top:10px}
+#learn .srs-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;min-height:96px}
+#learn .srs-r{display:flex;gap:10px;justify-content:center}
+#learn .srs-q{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+#learn .srs-q:active{transform:scale(.92)}
+#learn .srs-q .o{width:52px;height:52px;border-radius:50%;background:var(--sky-1);border:3px solid;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#learn .srs-q .l{font-size:11px;color:var(--ink-dim)}
+#learn .srs-sp,#learn .srs-b{background:var(--sky-2);border:1px solid var(--sky-3);color:var(--ink);border-radius:99px;padding:8px 18px;font-size:14px;cursor:pointer}
+</style>
   <div class="view" id="learn">
     <div class="l-screen on" id="lrn-main">
       <div class="l-top"><div class="l-gcirc">📚</div><div><h2 class="l-h">Learning</h2><div class="l-sub">Knowledge kept as tithes — structured to learn from and to train a channel on.</div></div></div>
       <div class="l-ring">
         <div class="l-hub"><span class="mono">MEC<sup>III</sup></span><small>Matthew</small></div>
         <div class="l-card0" style="left:50%;top:12%" onclick="lrnGo('lrn-ai')"><div class="l-circ" style="border-color:var(--selenite)">🧠<span class="cnt">1</span></div><div class="l-name">AI / ML</div><div class="l-desc">1 tithe</div></div>
-        <div class="l-card0" style="left:86%;top:62%" onclick="lrnGo('lrn-soon')"><div class="l-circ" style="border-color:var(--amber)">🗣️</div><div class="l-name">Languages</div><div class="l-desc">KR · ZH</div></div>
+        <div class="l-card0" style="left:86%;top:62%" onclick="lrnGo('lrn-srs')"><div class="l-circ" style="border-color:var(--amber)">🗣️</div><div class="l-name">Practice</div><div class="l-desc">ES · server</div></div>
         <div class="l-card0" style="left:14%;top:62%" onclick="lrnGo('lrn-soon')"><div class="l-circ" style="border-color:var(--good)">🩺</div><div class="l-name">Clinical</div><div class="l-desc">bodywork</div></div>
       </div>
       <div class="l-lead" style="max-width:340px;margin:6px auto 0">A <b>tithe</b> is a structured data block: every concept is both <b>parseable</b> (a channel can ingest it by <code>id</code>) and <b>teachable</b> (you read it top-to-bottom). Tap a topic to open its tithes.</div>
@@ -794,6 +821,16 @@ GLOSSARY
         <h3>🧪 Why "falsifiable" matters</h3>
         <p>A claim is <b>falsifiable</b> if a specific result could prove it wrong (Popper's line between science and faith). The tithe's <b>kill criterion</b> — "merges regress to the mean" — is what makes the hypothesis real instead of just hopeful. If nothing could ever disprove it, it teaches you nothing.</p>
       </div>
+    </div>
+
+    <div class="l-screen" id="lrn-srs">
+      <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-main')">←</div><div><div class="l-bt">🗣️ Practice</div><div class="l-bs">spaced repetition · path to the Paracosm</div></div></div>
+      <div id="srs-home"></div>
+    </div>
+
+    <div class="l-screen" id="lrn-srs-run">
+      <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-srs')">←</div><div><div class="l-bt" id="srs-rt"></div><div class="l-bs" id="srs-rs"></div></div></div>
+      <div id="srs-run"></div>
     </div>
 
     <div class="l-screen" id="lrn-soon">
@@ -4017,7 +4054,7 @@ document.getElementById('fnSync').onclick=()=>{ if(gcalState!=='loading') syncGc
 (function(){ const t=document.getElementById('dialToggle'), c=document.getElementById('fnGlance');
   let open=true; t.onclick=()=>{ open=!open; c.style.display=open?'block':'none'; t.textContent=(open?'▾':'▸')+' the fortnight at a glance'; };
 })();
-function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);}
+function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);if(id==='lrn-srs'&&window.srsHome)srsHome();}
 function activeView(){const on=document.querySelector('.view.on');return on?on.id:'hub';}
 document.getElementById('addbtn').onclick=()=>{
   const v=activeView();
@@ -4052,6 +4089,147 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* Practice — spaced repetition + XP path (separate storage key; never touches constellation-v1) */
+(function(){
+const KEY='lifeos-srs-v1',DAY=864e5,NEW_PER_DAY=10,GOAL=20;
+const ES=[
+['hello','hola'],['good morning','buenos días'],['good afternoon','buenas tardes'],['good evening / good night','buenas noches'],
+['please','por favor'],['thank you','gracias'],["you're welcome",'de nada'],['excuse me / sorry','perdón'],
+['How are you? (formal)','¿Cómo está usted?'],["I'm fine, thank you",'Estoy bien, gracias'],['My name is Matthew','Me llamo Matthew'],['Nice to meet you','Mucho gusto'],
+["I don't understand",'No entiendo'],['Do you speak English?','¿Habla inglés?'],['Please speak slowly','Hable despacio, por favor'],
+['Where is…?','¿Dónde está…?'],['How much does it cost?','¿Cuánto cuesta?'],['I would like…','Quisiera…'],['I need…','Necesito…'],
+['what','qué'],['who','quién'],['when','cuándo'],['why','por qué'],['how','cómo'],['where','dónde'],
+['one, two, three','uno, dos, tres'],['four, five, six','cuatro, cinco, seis'],['seven, eight, nine','siete, ocho, nueve'],['ten','diez'],
+['to be (identity, traits) — ser','ser: soy, eres, es'],['to be (state, location) — estar','estar: estoy, estás, está'],
+['to have — tener','tener: tengo, tienes, tiene'],['to go — ir','ir: voy, vas, va'],['to want — querer','querer: quiero, quieres, quiere'],['to be able to — poder','poder: puedo, puedes, puede'],
+['to eat','comer'],['to drink','beber'],['to work','trabajar'],['to live','vivir'],
+['water','agua'],['coffee','café'],['food / meal','comida'],['bread','pan'],['chicken','pollo'],['rice','arroz'],['beans','frijoles'],
+['today','hoy'],['tomorrow','mañana'],['yesterday','ayer'],['now','ahora'],['later','más tarde'],
+['left','izquierda'],['right','derecha'],['straight ahead','derecho'],
+['Is the pressure okay?','¿Está bien la presión?'],['Does it hurt here?','¿Le duele aquí?'],['Softer, please','Más suave, por favor'],['Firmer, please','Más fuerte, por favor'],
+['Breathe deeply','Respire profundo'],['Turn over, please','Voltéese, por favor'],['Relax','Relájese'],
+['back','espalda'],['shoulder','hombro'],['neck','cuello'],['legs','piernas']
+];
+const SV=[
+['sudo','Runs a command with administrator (root) power.'],
+['sudo apt update','Refreshes the list of available software. Installs nothing.'],
+['sudo apt upgrade','Installs newer versions of the software you already have.'],
+['ls -la','Lists everything in the current folder, hidden files too, with details.'],
+['pwd','Prints the folder you are standing in.'],
+['cd ~','Goes to your home folder.'],
+['cd ..','Goes up one folder.'],
+['cat FILE','Prints a file\'s contents on screen.'],
+['cp A B','Copies file A to a new file B.'],
+['git clone URL','Downloads a full copy of a code repository.'],
+['&&','"And then" — runs the next command only if the first one worked.'],
+['| (the pipe)','Hands the output of the left command to the command on the right.'],
+['hostname -I','Shows this machine\'s network address(es).'],
+['ip -br addr','Brief list of each network connection: name, up/down, address.'],
+['ip route','Shows the road map: which gateway (router) traffic goes through.'],
+['gateway','The router a device sends its outside-bound traffic through.'],
+['192.168.0.0/24','The whole local network: addresses 192.168.0.1 to .254.'],
+['port 22','The door SSH uses.'],
+['ssh user@address','Opens a terminal on another machine over the network.'],
+['systemctl is-active ssh','Says "active" if the SSH service is running.'],
+['sudo ufw status','Shows the firewall (Uncomplicated Firewall) and its allow rules.'],
+['sudo ufw allow 22/tcp','Opens port 22 in the firewall so SSH can get in.'],
+['docker ps','Lists the containers running right now.'],
+['docker stop NAME','Stops a running container.'],
+['ollama ps','Shows which AI models are loaded in memory.'],
+['ollama stop MODEL','Unloads a model from memory.'],
+['ipconfig (Windows)','Shows the laptop\'s network connections and addresses.'],
+['ping ADDRESS','Checks whether another machine answers.'],
+['Test-NetConnection IP -Port 22','Tests whether a specific port on another machine is reachable.'],
+['findstr /i "a b"','Filters lines to those containing a or b, ignoring capitalization.'],
+['Paste in the Linux terminal','Ctrl + Shift + V']
+];
+const DECKS=[
+ {k:'es',n:'Spanish',i:'🇪🇸',c:'var(--amber)',lang:'es-MX',cards:[].concat(...ES.map((p,j)=>[
+   {id:'es'+j+'a',f:p[1],b:p[0],say:p[1]},{id:'es'+j+'b',f:p[0],b:p[1],say:p[1]}]))},
+ {k:'sv',n:'Server',i:'💻',c:'var(--selenite)',cards:SV.map((p,j)=>({id:'sv'+j,f:p[0],b:p[1]}))},
+ {k:'ko',n:'Korean',i:'🇰🇷',c:'var(--purple-lt)',lock:1,cards:[]},
+ {k:'zh',n:'Mandarin',i:'🇨🇳',c:'var(--good)',lock:1,cards:[]}
+];
+const POS={es:[50,12],sv:[88,50],ko:[50,88],zh:[12,50]};
+function ld(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.cards)return r;}catch(e){}return{xp:0,streak:0,last:'',days:{},cards:{},nw:{}};}
+let P=ld();
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+const ymd=d=>d.toLocaleDateString('en-CA');
+const today=()=>ymd(new Date());
+const lvl=x=>Math.floor(Math.sqrt(x/40))+1;
+const newLeft=()=>Math.max(0,NEW_PER_DAY-(P.nw[today()]||0));
+function shownStreak(){const y=ymd(new Date(Date.now()-DAY));return(P.last===today()||P.last===y)?P.streak:0;}
+function queue(d){const now=Date.now(),due=[],fresh=[];
+  d.cards.forEach(c=>{const s=P.cards[c.id];if(s){if(s.due<=now)due.push(c);}else fresh.push(c);});
+  due.sort((a,b)=>P.cards[a.id].due-P.cards[b.id].due);
+  return due.concat(fresh.slice(0,newLeft())).slice(0,40);}
+function dueCount(d){return queue(d).length;}
+function sched(s,q){s=Object.assign({ef:2.5,iv:0,rep:0,due:0},s);
+  if(q===0){s.rep=0;s.iv=0;s.ef=Math.max(1.3,s.ef-.2);s.due=Date.now()+6e4;return s;}
+  s.rep++;s.ef=Math.max(1.3,s.ef+[0,-.15,0,.1][q]);
+  s.iv=s.rep===1?[0,1,1,4][q]:s.rep===2?[0,2,3,7][q]:Math.max(s.iv+1,Math.round(s.iv*s.ef*[0,.8,1,1.3][q]));
+  s.due=Date.now()+s.iv*DAY;return s;}
+function fmt(s,q){if(q===0)return'1m';const n=sched(s,q).iv;return n>=30?Math.round(n/30)+'mo':n+'d';}
+const $=id=>document.getElementById(id);
+let run=null;
+
+window.srsHome=function(){
+  const L=lvl(P.xp),cur=40*(L-1)*(L-1),nx=40*L*L,pct=Math.min(1,(P.xp-cur)/(nx-cur));
+  const R=50,C=2*Math.PI*R,td=P.days[today()]||0,st=shownStreak();
+  let h='<div class="srs-ring"><div class="srs-hub"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="'+R+'" fill="var(--sky-1)" stroke="var(--sky-2)" stroke-width="6"/><circle cx="56" cy="56" r="'+R+'" fill="none" stroke="var(--purple)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="in"><span class="mono">MEC<sup>III</sup></span><small>Level '+L+'</small></div></div>';
+  DECKS.forEach(d=>{const p=POS[d.k],n=d.lock?0:dueCount(d);
+    h+='<div class="srs-d'+(d.lock?' lock':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"'+(d.lock?'':' onclick="srsStart(\''+d.k+'\')"')+'><div class="c" style="border-color:'+d.c+'">'+(d.lock?'🔒':d.i)+(n?'<span class="b">'+n+'</span>':'')+'</div><div class="n">'+d.n+'</div></div>';});
+  h+='</div><div class="srs-stats"><span>Today '+td+'/'+GOAL+(td>=GOAL?' ✨':'')+'</span><span>🔥 '+st+' day'+(st===1?'':'s')+'</span><span>'+P.xp+' XP</span></div>';
+  h+='<div class="l-lead" style="max-width:340px;margin:0 auto"><b>Path to the Paracosm.</b> '+(nx-P.xp)+' XP to Level '+(L+1)+'. New cards are capped at '+NEW_PER_DAY+' a day so it stays calm — the badge on a circle is how many are ready.</div>';
+  $('srs-home').innerHTML=h;
+};
+
+window.srsStart=function(k){
+  const d=DECKS.find(x=>x.k===k);if(!d)return;
+  run={d:d,q:queue(d),done:0,xp:0,flip:false};
+  $('srs-rt').textContent=d.i+' '+d.n;
+  show();lrnGo('lrn-srs-run');
+};
+function show(){
+  const box=$('srs-run');
+  if(!run.q.length){
+    const L=lvl(P.xp);
+    box.innerHTML='<div class="srs-card"><div><div style="font-size:34px">✨</div><div class="t">'+(run.done?'Session done':'All caught up')+'</div><div class="s">'+(run.done?run.done+' cards · +'+run.xp+' XP · Level '+L:'Nothing due right now. Come back later.')+'</div></div></div><div class="srs-go"><button class="srs-b" onclick="lrnGo(\'lrn-srs\')">Back</button></div>';
+    $('srs-rs').textContent='';return;}
+  const c=run.q[0];run.flip=false;
+  $('srs-rs').textContent=run.q.length+' left';
+  const long=(c.f.length>38||c.b.length>46);
+  box.innerHTML='<div class="srs-card" onclick="srsFlip()"><div><div class="t'+(long?' sm':'')+'" id="srs-t"></div><div class="s" id="srs-s">tap to reveal</div></div></div><div class="srs-go" id="srs-go"></div>';
+  $('srs-t').textContent=c.f;
+  if(c.say&&run.d.lang)$('srs-go').innerHTML='<button class="srs-sp" onclick="srsSay(event)">🔊</button>';
+}
+window.srsSay=function(e){if(e)e.stopPropagation();try{const c=run.q[0],u=new SpeechSynthesisUtterance(c.say);u.lang=run.d.lang;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(x){}};
+window.srsFlip=function(){
+  if(!run||!run.q.length||run.flip)return;run.flip=true;
+  const c=run.q[0],s=P.cards[c.id],t=$('srs-t');t.textContent=c.b;t.classList.add('ans');$('srs-s').textContent=c.f;
+  const L=['Again','Hard','Good','Easy'],cl=['#e07a7a','var(--amber)','var(--good)','var(--selenite)'];
+  let h=(c.say&&run.d.lang?'<button class="srs-sp" onclick="srsSay(event)">🔊</button>':'')+'<div class="srs-r">';
+  for(let q=0;q<4;q++)h+='<div class="srs-q" onclick="srsRate('+q+')"><div class="o" style="border-color:'+cl[q]+'">'+fmt(s,q)+'</div><div class="l">'+L[q]+'</div></div>';
+  $('srs-go').innerHTML=h+'</div>';
+};
+window.srsRate=function(q){
+  if(!run||!run.flip||!run.q.length)return;run.flip=false;const c=run.q.shift(),t=today();
+  if(!P.cards[c.id])P.nw[t]=(P.nw[t]||0)+1;
+  P.cards[c.id]=sched(P.cards[c.id],q);
+  const g=[2,5,10,15][q];P.xp+=g;run.xp+=g;run.done++;
+  P.days[t]=(P.days[t]||0)+1;
+  if(P.last!==t){const y=ymd(new Date(Date.now()-DAY));P.streak=(P.last===y)?P.streak+1:1;P.last=t;}
+  if(q===0)run.q.splice(Math.min(3,run.q.length),0,c);
+  sv();show();
+};
+document.addEventListener('keydown',e=>{
+  const el=$('lrn-srs-run');if(!el||!el.offsetParent||!run)return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();srsFlip();}
+  else if('1234'.indexOf(e.key)>-1&&e.key)srsRate(+e.key-1);
+});
+})();
 </script>
 </body>
 </html>
