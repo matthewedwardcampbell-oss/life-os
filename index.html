@@ -792,6 +792,41 @@ html{zoom:1.5;overflow-x:hidden}
 #learn .wd-l.bad{border-color:#e07a7a}
 #learn .wd-nx{display:flex;justify-content:center;margin-top:14px;min-height:40px}
 </style>
+<style>
+#learn .cd-tabs{display:flex;justify-content:center;gap:10px;margin:12px 0 10px}
+#learn .cd-tab{padding:7px 18px;border-radius:99px;background:var(--sky-1);border:1px solid var(--sky-3);font-size:13px;cursor:pointer;color:var(--ink-dim)}
+#learn .cd-tab.on{background:var(--sky-2);color:var(--ink);border-color:var(--amber)}
+#learn .cd-leg{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--ink-dim);margin:2px 0 4px;flex-wrap:wrap}
+#learn .cd-q{width:100%;box-sizing:border-box;background:var(--sky-1);border:1px solid var(--sky-3);border-radius:99px;color:var(--ink);padding:9px 16px;font-size:14px;margin-bottom:10px}
+#learn .cd-it{display:flex;gap:11px;align-items:center;background:var(--sky-1);border:1px solid var(--sky-2);border-radius:16px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+#learn .cd-it:active{transform:scale(.98)}
+#learn .cd-k{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:var(--sky-2);border:2px solid var(--sky-3);display:flex;align-items:center;justify-content:center;font-size:17px}
+#learn .cd-b{min-width:0}
+#learn .cd-n{font-size:14px}
+#learn .cd-a{font-size:11px;color:var(--ink-faint);line-height:1.4;margin-top:2px}
+#learn .cd-cm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--selenite);margin-top:3px;word-break:break-all}
+#learn .cd-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:14px 4px 6px}
+#learn .cs-new{font-weight:800}
+#learn .cs-rec{font-style:italic;font-weight:500}
+#learn .cs-old{font-weight:400;font-style:normal}
+#learn .cd-cmd{background:#0d1020;border:1px solid var(--sky-3);border-radius:16px;padding:16px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:2.2;color:#c7cbe6}
+#learn .cd-t{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:middle;line-height:1.5;padding:2px 9px;border-radius:14px;border:1px dotted var(--sky-3);cursor:pointer;margin:0 1px}
+#learn .cd-t.sel{background:var(--sky-2);border:1px solid var(--amber);color:#fff}
+#learn .cd-t.cs-new{color:var(--amber)}
+#learn .cd-say{font-size:12.5px;color:var(--ink-dim);line-height:1.6;margin:10px 4px 0}
+#learn .cd-say b{color:var(--ink)}
+#learn .cd-panel{background:var(--sky-1);border:1px solid var(--sky-2);border-radius:16px;padding:14px;margin-top:14px}
+#learn .cd-hint{font-size:12px;color:var(--ink-faint);text-align:center;margin-top:14px;line-height:1.5}
+#learn .cd-ph{display:flex;gap:11px;align-items:center;margin-bottom:8px}
+#learn .cd-pn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px}
+#learn .cd-pk{font-size:11px;color:var(--ink-faint)}
+#learn .cd-r{margin-top:9px}
+#learn .cd-rl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);font-weight:700}
+#learn .cd-rt{font-size:13px;color:var(--ink);line-height:1.55;margin-top:2px}
+#learn .cd-also{font-size:11.5px;color:var(--ink-faint);margin-top:12px;line-height:2}
+#learn .cd-ln{display:inline-block;margin:0 4px 0 6px;padding:1px 9px;border-radius:99px;border:1px solid var(--sky-3);color:var(--selenite);cursor:pointer}
+#learn .cd-ap{border-top:1px solid var(--sky-2);margin-top:10px;padding-top:9px;cursor:pointer}
+</style>
   <div class="view" id="learn">
     <div class="l-screen on" id="lrn-main">
       <div class="l-top"><div class="l-gcirc">📚</div><div><h2 class="l-h">Learning</h2><div class="l-sub">Knowledge kept as tithes — structured to learn from and to train a channel on.</div></div></div>
@@ -894,6 +929,16 @@ GLOSSARY
     <div class="l-screen" id="lrn-esw">
       <div class="l-bar"><div class="l-back" onclick="wdBack()">←</div><div><div class="l-bt" id="esw-t"></div><div class="l-bs" id="esw-s"></div></div></div>
       <div id="esw-body"></div>
+    </div>
+
+    <div class="l-screen" id="lrn-code">
+      <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-srs')">←</div><div><div class="l-bt">⌨️ Code Library</div><div class="l-bs">every command you have met · tap anything</div></div></div>
+      <div id="cd-home"></div>
+    </div>
+
+    <div class="l-screen" id="lrn-codep">
+      <div class="l-bar"><div class="l-back" onclick="lrnGo('lrn-code')">←</div><div><div class="l-bt" id="cd-t"></div><div class="l-bs" id="cd-s"></div></div></div>
+      <div id="cd-body"></div>
     </div>
 
     <div class="l-screen" id="lrn-soon">
@@ -4117,7 +4162,7 @@ document.getElementById('fnSync').onclick=()=>{ if(gcalState!=='loading') syncGc
 (function(){ const t=document.getElementById('dialToggle'), c=document.getElementById('fnGlance');
   let open=true; t.onclick=()=>{ open=!open; c.style.display=open?'block':'none'; t.textContent=(open?'▾':'▸')+' the fortnight at a glance'; };
 })();
-function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);if(id==='lrn-srs'&&window.srsHome)srsHome();if(id==='lrn-es'&&window.wdHub)wdHub();}
+function lrnGo(id){document.querySelectorAll('#learn .l-screen').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo(0,0);if(id==='lrn-srs'&&window.srsHome)srsHome();if(id==='lrn-es'&&window.wdHub)wdHub();if(id==='lrn-code'&&window.cdHome)cdHome();}
 function activeView(){const on=document.querySelector('.view.on');return on?on.id:'hub';}
 document.getElementById('addbtn').onclick=()=>{
   const v=activeView();
@@ -4215,7 +4260,7 @@ const DECKS=[
  {k:'ko',n:'Korean',i:'🇰🇷',c:'var(--purple-lt)',lock:1,cards:[]},
  {k:'zh',n:'Mandarin',i:'🇨🇳',c:'var(--good)',lock:1,cards:[]}
 ];
-const POS={es:[50,12],sv:[88,50],ko:[50,88],zh:[12,50]};
+const POS={es:[50,12],sv:[84,38],code:[72,81],ko:[28,81],zh:[16,38]};
 function ld(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.cards)return r;}catch(e){}return{xp:0,streak:0,last:'',days:{},cards:{},nw:{}};}
 let P=ld();
 P.words=P.words||{};P.custom=P.custom||[];P.unlocked=P.unlocked||{};P.mode=P.mode||'edu';P.grp=P.grp||'core';
@@ -4248,6 +4293,8 @@ window.srsHome=function(){
   let h='<div class="srs-ring"><div class="srs-hub"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="'+R+'" fill="var(--sky-1)" stroke="var(--sky-2)" stroke-width="6"/><circle cx="56" cy="56" r="'+R+'" fill="none" stroke="var(--purple)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="in"><span class="mono">MEC<sup>III</sup></span><small>Level '+L+'</small></div></div>';
   DECKS.forEach(d=>{const lk=d.lock&&!(P.unlocked&&P.unlocked[d.k]),p=POS[d.k],n=lk?0:dueCount(d)+(d.k==='es'&&window.wdDue?wdDue():0);
     h+='<div class="srs-d'+(lk?' lock':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"'+(lk?'':' onclick="'+(d.k==='es'?"lrnGo('lrn-es')":"srsStart('"+d.k+"')")+'"')+'><div class="c" style="border-color:'+d.c+'">'+(lk?'🔒':d.i)+(n?'<span class="b">'+n+'</span>':'')+'</div><div class="n">'+d.n+'</div></div>';});
+  const cn=window.CODELIB?CODELIB.newCount():0;
+  h+='<div class="srs-d" style="left:'+POS.code[0]+'%;top:'+POS.code[1]+'%" onclick="lrnGo(\'lrn-code\')"><div class="c" style="border-color:var(--purple-lt)">⌨️'+(cn?'<span class="b">'+cn+'</span>':'')+'</div><div class="n">Code</div></div>';
   h+='</div><div class="srs-stats"><span>Today '+td+'/'+GOAL+(td>=GOAL?' ✨':'')+'</span><span>🔥 '+st+' day'+(st===1?'':'s')+'</span><span>'+P.xp+' XP</span></div>';
   h+='<div class="l-lead" style="max-width:340px;margin:0 auto"><b>Path to the Paracosm.</b> '+(nx-P.xp)+' XP to Level '+(L+1)+'. New cards are capped at '+NEW_PER_DAY+' a day so it stays calm — the badge on a circle is how many are ready.</div>';
   $('srs-home').innerHTML=h;
@@ -4510,6 +4557,129 @@ function flowShow(){
   EX[it.st](host,it.w,ok=>{const g=rec(it.w,it.st,ok);F.done++;F.xp+=g;if(ok)F.ok++;
     if(ok){setTimeout(()=>adv(true),800);}
     else{$('wd-next').innerHTML='<button class="srs-b" id="wd-n">Next</button>';$('wd-n').onclick=()=>adv(false);}});}
+})();
+</script>
+<script>
+/* CODE LIBRARY — add new material in PIECES (what a piece is) and PASSAGES (a full command, tokenised).
+   Each token is [text, pieceId]. Every piece in a passage needs a h[passageId] line ("what it does here").
+   s:1 on a piece = already met before the library existed (starts as Recent, not New). */
+(function(){
+'use strict';
+const KEY='lifeos-code-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const KIND={program:['⚙️','Program'],subcommand:['🔹','Subcommand'],flag:['🚩','Flag'],argument:['📍','Argument'],operator:['🔗','Operator']};
+const ORDER=['program','subcommand','flag','argument','operator'];
+
+const PIECES={
+ curl:{n:'curl',k:'program',a:'Downloads whatever is at a web address.',c:'Fetch pages, files, scripts and data · Print them to the screen or save them to a file · Follow redirects',h:{'p-curl':'Fetches Tailscale’s install script. No file is named, so the text goes onward into the pipe.'}},
+ fsSL:{n:'-fsSL',k:'flag',a:'Four one-letter switches bundled under one dash: f, s, S and L.',c:'f: fail on server errors instead of printing an error page · s: silent, no progress bar · S: but still show real errors · L: follow redirects',h:{'p-curl':'Makes the download quiet, honest about failures, and able to follow a forwarding address.'}},
+ url:{n:'web address',k:'argument',a:'A web address: protocol, host, path (https://host/path).',c:'Points a command at one exact file or page on the internet.',h:{'p-curl':'Tailscale’s official install script, a text file of setup commands.'}},
+ pipe:{n:'|  (pipe)',k:'operator',a:'The pipe sends one command’s output into the next command as its input.',c:'Chain small tools into one flow · As many links as you like',h:{'p-curl':'Hands the downloaded script straight to sh instead of saving it first.'}},
+ sh:{n:'sh',k:'program',a:'The shell: reads text and runs it as commands.',c:'Run what you type · Run script files · Run text that arrives through a pipe',h:{'p-curl':'Runs the script curl downloaded. Only pipe into sh from a source you trust.'}},
+ sudo:{n:'sudo',k:'program',s:1,a:'Runs the command after it with administrator power (“superuser do”).',c:'Install software · Change system settings · Restart services · Asks for your password',h:{'p-up':'Joining a network changes system settings, so it needs administrator power.','p-ufw':'Reading the firewall needs administrator power.'}},
+ tailscale:{n:'tailscale',k:'program',a:'The Tailscale command. It controls your private network connection.',c:'up and down: connect or disconnect · status: who is online · ip: this machine’s private address',h:{'p-up':'The program the install script just placed on the server.','p-tsip':'Asks the Tailscale program a question about this machine.'}},
+ up:{n:'up',k:'subcommand',a:'A subcommand is a word after a program’s name saying which job to do. Here: bring the connection up.',c:'Connects this machine to your tailnet · The first time, prints a login link to approve it',h:{'p-up':'Connects the server to your tailnet and prints the login link.'}},
+ tsip:{n:'ip  (tailscale)',k:'subcommand',a:'A Tailscale subcommand: show this machine’s Tailscale address. Not the same as the separate ip program.',c:'Add -4 or -6 to pick which kind of address',h:{'p-tsip':'Asks for the server’s private tailnet address.'}},
+ four:{n:'-4',k:'flag',a:'Only the IPv4 kind of address, the short four-number kind.',c:'Cuts out the longer IPv6 addresses',h:{'p-tsip':'Prints just the server’s Tailscale address, which starts with 100.'}},
+ ssh:{n:'ssh',k:'program',a:'Secure Shell: opens a command line on another machine, over the network, encrypted.',c:'Log in remotely · Copy files (with scp) · Tunnel other traffic',h:{'p-ssh':'Opens a session on the server from the laptop. Currently blocked by the router.'}},
+ userhost:{n:'user@address',k:'argument',a:'Who to log in as, an @ sign, then where to log in.',c:'Names the account and the machine in one word',h:{'p-ssh':'Log in as potsu on the server. Once Tailscale is up, the address becomes the server’s Tailscale one.'}},
+ hostname:{n:'hostname',k:'program',s:1,a:'Shows or sets this machine’s name.',c:'With flags it can also list the machine’s addresses',h:{'p-host':'Asks the server for information about itself.'}},
+ I:{n:'-I',k:'flag',s:1,a:'Capital i: show all of this machine’s network addresses.',c:'Prints the addresses only, on one line',h:{'p-host':'Prints the server’s addresses: 192.168.0.200 and Docker’s 172.17.0.1.'}},
+ ip:{n:'ip',k:'program',s:1,a:'Shows and changes this machine’s network settings.',c:'addr: addresses · route: paths · link: adapters',h:{'p-ipbr':'The network tool. The next word picks the job.','p-route':'Same tool, different job.'}},
+ br:{n:'-br',k:'flag',s:1,a:'Brief: one short line per item instead of a long report.',c:'Makes ip’s output easy to scan',h:{'p-ipbr':'One line per network adapter: name, state, address.'}},
+ addr:{n:'addr',k:'subcommand',s:1,a:'Lists the network addresses on each adapter.',c:'Show, add or remove an address',h:{'p-ipbr':'Shows every adapter’s address. This is how we saw 192.168.0.200.'}},
+ route:{n:'route',k:'subcommand',s:1,a:'Shows the routing table: which way traffic goes to reach each network.',c:'View or change the paths · The “default” line is the way out to the wider network',h:{'p-route':'The “default via 192.168.0.1” line names your gateway, the router.'}},
+ ping:{n:'ping',k:'program',s:1,a:'Sends tiny test messages to another machine and times each reply.',c:'Check whether a machine is reachable and how fast · Linux counts with -c, Windows with -n',h:{'p-ping':'Tests whether the router answers.'}},
+ c:{n:'-c',k:'flag',s:1,a:'Count: how many messages to send, then stop.',c:'Needs a number right after it · Without it, ping on Linux runs until you press Ctrl+C',h:{'p-ping':'Send a set number of messages, then stop and show a summary.'}},
+ num:{n:'number',k:'argument',s:1,a:'A plain number handed to a flag.',c:'Sets a quantity · A flag that needs one reads the very next word as it',h:{'p-ping':'4 messages. Earlier, -c 192.168… failed because an address sat where this number belongs.'}},
+ ipaddr:{n:'IP address',k:'argument',s:1,a:'Four numbers from 0 to 255 separated by dots. It names one machine on a network.',c:'Tells a command which machine to talk to · 192.168.0.x is a private home network',h:{'p-ping':'The router, also called the gateway.'}},
+ ufw:{n:'ufw',k:'program',s:1,a:'Uncomplicated Firewall: allows or blocks network traffic by rule.',c:'status · allow · deny · enable · disable',h:{'p-ufw':'The firewall tool on the server.'}},
+ status:{n:'status',k:'subcommand',s:1,a:'Report the current state.',c:'Many tools have one: ufw, tailscale, systemctl, git',h:{'p-ufw':'Shows whether the firewall is on and which rules exist.'}}
+};
+
+const PASSAGES=[
+ {id:'p-curl',t:'Install Tailscale',on:'server',tok:[['curl','curl'],['-fsSL','fsSL'],['https://tailscale.com/install.sh','url'],['|','pipe'],['sh','sh']],say:'Download the install script quietly, then hand it to the shell to run.',out:'Prints install progress, then returns to the prompt.'},
+ {id:'p-up',t:'Join the tailnet',on:'server',tok:[['sudo','sudo'],['tailscale','tailscale'],['up','up']],say:'As administrator, tell Tailscale to connect this machine.',out:'Prints a login link. Open it on another device and approve the server.'},
+ {id:'p-tsip',t:'Get the Tailscale address',on:'server',tok:[['tailscale','tailscale'],['ip','tsip'],['-4','four']],say:'Ask Tailscale for this machine’s private IPv4 address.',out:'Prints one address starting with 100.'},
+ {id:'p-ssh',t:'Log in from the laptop',on:'laptop',tok:[['ssh','ssh'],['potsu@192.168.0.200','userhost']],say:'Open a command line on the server, logged in as potsu.',out:'Asks for the password, then shows the server’s prompt.'},
+ {id:'p-host',t:'Find the server’s address',on:'server',tok:[['hostname','hostname'],['-I','I']],say:'Ask the server for all of its network addresses.',out:'Prints the addresses on one line.'},
+ {id:'p-ipbr',t:'List adapters, briefly',on:'server',tok:[['ip','ip'],['-br','br'],['addr','addr']],say:'List every network adapter with its address, one line each.',out:'One row per adapter: name, state, address.'},
+ {id:'p-route',t:'See the way out',on:'server',tok:[['ip','ip'],['route','route']],say:'Show where traffic goes to reach each network.',out:'The “default via” line is the gateway.'},
+ {id:'p-ping',t:'Test the router',on:'server',tok:[['ping','ping'],['-c','c'],['4','num'],['192.168.0.1','ipaddr']],say:'Send 4 test messages to the router, then stop.',out:'Shows each reply time, then a summary of lost packets.'},
+ {id:'p-ufw',t:'Check the firewall',on:'server',tok:[['sudo','sudo'],['ufw','ufw'],['status','status']],say:'As administrator, report whether the firewall is on and what it allows.',out:'Prints Status: active or inactive, then the rules.'}
+];
+const PASS={};PASSAGES.forEach(p=>PASS[p.id]=p);
+
+const TODAY=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(!s||!s.p)s={p:{}};
+  Object.keys(PIECES).forEach(k=>{if(!s.p[k])s.p[k]={d:PIECES[k].s?['2026-12-04']:[]};});return s;}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const st=k=>{const n=(S.p[k]||{d:[]}).d.length;return n===0?'new':n>=3?'old':'rec';};
+const cl=s=>'cs-'+s;
+const LBL={new:'New',rec:'Recent',old:'Consolidated'};
+function touch(k){const r=S.p[k]||(S.p[k]={d:[]});const t=TODAY();if(r.d.indexOf(t)<0)r.d.push(t);save();}
+function pst(p){const a=p.tok.map(t=>st(t[1]));return a.indexOf('new')>=0?'new':a.indexOf('rec')>=0?'rec':'old';}
+const cmdStr=p=>p.tok.map(t=>t[0]).join(' ');
+const nl=s=>esc(s).split(' · ').join('<br>');
+const row=(l,t)=>'<div class="cd-r"><div class="cd-rl">'+l+'</div><div class="cd-rt">'+nl(t)+'</div></div>';
+
+let tab='p',q='';
+window.cdHome=function(){
+  const ks=Object.keys(PIECES),cnt={new:0,rec:0,old:0};ks.forEach(k=>cnt[st(k)]++);
+  let h='<div class="cd-leg"><span class="cs-new">Bold = new ('+cnt.new+')</span><span class="cs-rec">Italic = recent ('+cnt.rec+')</span><span class="cs-old">Plain = consolidated ('+cnt.old+')</span></div>';
+  h+='<div class="l-lead" style="margin:8px 0 0">A piece becomes <b>consolidated</b> once you have opened it on <b>3 different days</b>. Tap a piece to learn what it is alone, what it can do, and what it is doing in the line you are reading.</div>';
+  h+='<div class="cd-tabs"><div class="cd-tab'+(tab==='p'?' on':'')+'" onclick="cdTab(\'p\')">Passages</div><div class="cd-tab'+(tab==='l'?' on':'')+'" onclick="cdTab(\'l\')">Library</div></div>';
+  if(tab==='l')h+='<input class="cd-q" id="cd-q" placeholder="Search the library" value="'+esc(q)+'" oninput="cdSearch(this.value)">';
+  h+='<div id="cd-list"></div>';
+  $('cd-home').innerHTML=h;cdList();
+};
+window.cdTab=function(t){tab=t;cdHome();};
+window.cdSearch=function(v){q=v;cdList();};
+function cdList(){
+  let h='';
+  if(tab==='p'){
+    PASSAGES.forEach(p=>{h+='<div class="cd-it" onclick="cdPassage(\''+p.id+'\')"><div class="cd-k">'+(p.on==='server'?'🖥️':'💻')+'</div><div class="cd-b"><div class="cd-n '+cl(pst(p))+'">'+esc(p.t)+'</div><div class="cd-cm">'+esc(cmdStr(p))+'</div></div></div>';});
+  }else{
+    const ql=q.trim().toLowerCase();
+    ORDER.forEach(kind=>{
+      const ks=Object.keys(PIECES).filter(k=>PIECES[k].k===kind&&(!ql||(PIECES[k].n+' '+KIND[PIECES[k].k][1]+' '+PIECES[k].a).toLowerCase().indexOf(ql)>=0)).sort((a,b)=>PIECES[a].n.localeCompare(PIECES[b].n));
+      if(!ks.length)return;
+      h+='<div class="cd-h">'+KIND[kind][1]+'s</div>';
+      ks.forEach(k=>{const c=PIECES[k];h+='<div class="cd-it" onclick="cdPiece(\''+k+'\')"><div class="cd-k">'+KIND[kind][0]+'</div><div class="cd-b"><div class="cd-n '+cl(st(k))+'">'+esc(c.n)+'</div><div class="cd-a">'+esc(c.a)+'</div></div></div>';});
+    });
+    if(!h)h='<div class="cd-hint">Nothing matches.</div>';
+  }
+  $('cd-list').innerHTML=h;
+}
+function head(k){const c=PIECES[k],s=st(k),n=S.p[k].d.length;
+  return '<div class="cd-ph"><div class="cd-k">'+KIND[c.k][0]+'</div><div><div class="cd-pn '+cl(s)+'">'+esc(c.n)+'</div><div class="cd-pk">'+KIND[c.k][1]+' · '+LBL[s]+(s==='old'?'':' · met on '+n+' of 3 days')+'</div></div></div>';}
+function also(k,exc){const a=PASSAGES.filter(p=>p.id!==exc&&p.tok.some(t=>t[1]===k));
+  return a.length?'<div class="cd-also">Also in:'+a.map(p=>'<span class="cd-ln" onclick="cdPassage(\''+p.id+'\')">'+esc(p.t)+'</span>').join('')+'</div>':'';}
+
+window.cdPassage=function(id,sel){
+  const p=PASS[id];$('cd-t').textContent=p.t;$('cd-s').textContent='on the '+p.on+' · tap any piece';
+  let h='<div class="cd-cmd">'+p.tok.map(t=>'<span class="cd-t '+cl(st(t[1]))+'" data-k="'+t[1]+'" onclick="cdTok(\''+id+'\',\''+t[1]+'\')">'+esc(t[0])+'</span>').join(' ')+'</div>';
+  h+='<div class="cd-say"><b>In plain English:</b> '+esc(p.say)+'</div><div class="cd-say"><b>What you will see:</b> '+esc(p.out)+'</div>';
+  h+='<div id="cd-panel" class="cd-hint">Tap a piece above.</div>';
+  $('cd-body').innerHTML=h;lrnGo('lrn-codep');if(sel)cdTok(id,sel);
+};
+window.cdTok=function(id,k){
+  touch(k);
+  document.querySelectorAll('#cd-body .cd-t').forEach(e=>{const kk=e.getAttribute('data-k');e.className='cd-t '+cl(st(kk))+(kk===k?' sel':'');});
+  const c=PIECES[k],pn=$('cd-panel');pn.className='cd-panel';
+  pn.innerHTML=head(k)+row('Alone',c.a)+row('Can do',c.c)+row('Here, in this line',c.h[id]||'')+also(k,id);
+};
+window.cdPiece=function(k){
+  touch(k);const c=PIECES[k];$('cd-t').textContent=c.n;$('cd-s').textContent=KIND[c.k][1].toLowerCase()+' · library';
+  const a=PASSAGES.filter(p=>p.tok.some(t=>t[1]===k));
+  let h='<div class="cd-panel" style="margin-top:0">'+head(k)+row('Alone',c.a)+row('Can do',c.c)+'</div><div class="cd-h">What it does in each line</div>';
+  a.forEach(p=>{h+='<div class="cd-it" style="display:block" onclick="cdPassage(\''+p.id+'\',\''+k+'\')"><div class="cd-cm" style="margin:0 0 4px">'+esc(cmdStr(p))+'</div><div class="cd-rt">'+esc(c.h[p.id]||'')+'</div></div>';});
+  $('cd-body').innerHTML=h;lrnGo('lrn-codep');
+};
+window.CODELIB={pieces:PIECES,passages:PASSAGES,state:()=>S,st:st,newCount:()=>Object.keys(PIECES).filter(k=>st(k)==='new').length};
 })();
 </script>
 </body>
