@@ -191,7 +191,7 @@ function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remo
 /* roster: [name, city, last-seen, visits, phone, referred-by-key] */
 var ROSTER=[
  ["Aaron Swift","Denver","2026-12-09",16,"",""],["George Gramer","Denver","2026-12-01",14,"",""],["Sam Irvin","Denver","2026-12-09",13,"",""],
- ["Paul Sablich","Denver","2026-12-09",12,"",""],["Tony Rodelli","Denver","2026-11-11",12,"720-908-6279",""],["Steve","Dallas","2026-10-19",8,"214-244-7203",""],
+ ["Paul Sablich","Denver","2026-12-16",13,"",""],["Tony Rodelli","Denver","2026-12-16",13,"720-908-6279",""],["Steve","Dallas","2026-10-19",8,"214-244-7203",""],
  ["Chris Chovan","Denver","2026-05-06",6,"",""],["Meg Arthur","Denver","2026-09-07",5,"",""],["Amanda","Dallas","2026-10-08",2,"",""],
  ["Cristal","Denver","2026-10-21",3,"",""],["Robert","Denver","2026-11-03",3,"985-774-3098","michael (salons by jc)"],["Jason","Dallas","2026-10-11",2,"214-862-4820",""],
  ["Holt","Dallas","2026-09-18",2,"214-763-5965",""],["Paul","Denver","2026-10-23",2,"720-503-2718","michael (salons by jc)"],
@@ -222,7 +222,7 @@ var ROSTER=[
  ["Keith","Denver","2026-11-04",1,"303-434-5929",""],
  ["Samuel","Denver","2026-11-06",1,"517-500-6011",""],
  ["Cappy","Denver","2026-11-08",1,"808-345-1936",""],
- ["Jay (Denver)","Denver","2026-11-28",2,"720-593-9634",""],
+ ["Jay (Denver)","Denver","2026-12-15",3,"720-593-9634",""],
  ["Demitrio","Denver","2026-11-10",1,"602-525-6482",""],
  ["Aaron","Denver","2026-11-10",1,"303-419-0154",""],
  ["Trustyn","Denver","2026-11-11",1,"918-352-5115",""],
@@ -239,7 +239,8 @@ var ROSTER=[
  ["Jimmy","Denver","",1,"303-995-7186",""],
  ["Aubrey","Dallas","2026-10-21",1,"",""],
  ["Larry","Denver","2026-12-12",1,"",""],
- ["Amos","Denver","2026-12-13",1,"303-419-4996",""]
+ ["Amos","Denver","2026-12-13",1,"303-419-4996",""],
+ ["James","Denver","2026-12-15",1,"713-309-0057",""]
 ];
 
 function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}}
