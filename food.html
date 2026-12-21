@@ -159,6 +159,53 @@ html{zoom:1.5;overflow-x:hidden}
 
   .note{font-size:11.5px;color:var(--ink-faint);line-height:1.6;margin-top:24px;padding:13px 15px;background:var(--sky-1);border:1px solid var(--sky-3);border-radius:12px}
   .note b{color:var(--ink-dim)}
+  /* guide overlay */
+  .gd-wheel{position:relative;width:300px;height:300px;margin:4px auto 0}
+  .gd-hub,.gd-pet{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .gd-hub{width:84px;height:84px;left:108px;top:108px;background:radial-gradient(circle at 38% 32%,#3a2f63,#161a30);border:1.5px solid var(--purple)}
+  .gd-hub b{font-family:'Fraunces',serif;font-size:13px;font-weight:500;line-height:1.1}
+  .gd-hub span{font-size:10px;color:var(--ink-dim);margin-top:2px}
+  .gd-pet{width:68px;height:68px;border:1.5px solid var(--sky-3);background:var(--sky-1);cursor:pointer;font-size:22px;line-height:1;color:var(--ink);font-family:inherit;padding:0}
+  .gd-pet small{font-size:8.5px;color:var(--ink-dim);font-weight:600;margin-top:3px}
+  .gd-pet.on{border-color:var(--amber);background:#2a2340}
+  .gd-card{background:var(--sky-1);border:1px solid var(--sky-3);border-radius:14px;padding:13px 14px;margin-top:10px}
+  .gd-card h4{font-family:'Fraunces',serif;font-weight:500;font-size:16px;margin-bottom:6px}
+  .gd-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .gd-card li{font-size:12px;line-height:1.45;color:var(--ink-dim);padding-left:14px;position:relative}
+  .gd-card li:before{content:'';position:absolute;left:2px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--purple-lt)}
+  .gd-card li b{color:var(--ink)}
+  .gd-card .gd-sub{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:11px 0 5px}
+  .gd-rings{display:flex;justify-content:space-around;gap:6px}
+  .gd-ring{width:84px;text-align:center}
+  .gd-ring .rg{width:84px;height:84px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sky-2) 0)}
+  .gd-ring .rg:before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--sky-0)}
+  .gd-ring .rg b{position:relative;font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.05;text-align:center}
+  .gd-ring .rg b i{display:block;font-style:normal;font-size:9.5px;color:var(--ink-faint);font-family:'Inter',sans-serif;font-weight:500}
+  .gd-ring .rl{font-size:10px;color:var(--ink-dim);margin-top:6px;font-weight:600;line-height:1.3}
+  .gd-btns{display:flex;justify-content:center;gap:7px;margin-top:11px;flex-wrap:wrap}
+  .gd-b{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--sky-3);background:var(--sky-1);color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;padding:0}
+  .gd-b.ghost{color:var(--ink-faint)}
+  .gd-week{display:flex;justify-content:space-between;gap:4px}
+  .gd-day{width:42px;text-align:center;cursor:pointer;background:none;border:none;color:var(--ink);font-family:inherit;padding:0}
+  .gd-day .dc{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--sky-3);background:var(--sky-1);display:flex;align-items:center;justify-content:center;font-size:17px}
+  .gd-day.thu .dc{border-color:var(--amber);background:#2f2618}
+  .gd-day.on .dc{box-shadow:0 0 0 3px rgba(164,135,218,.45)}
+  .gd-day.today .dc{border-color:var(--good)}
+  .gd-day span{display:block;font-size:9.5px;color:var(--ink-faint);font-weight:600;margin-top:4px}
+  .gd-row{display:flex;gap:7px;margin-top:8px}
+  .gd-in{flex:1;min-width:0;background:var(--sky-0);border:1px solid var(--sky-3);border-radius:99px;color:var(--ink);font-family:inherit;font-size:12px;padding:8px 12px;outline:none}
+  .gd-in.sm{flex:0 0 76px}
+  .gd-go{flex:0 0 auto;background:var(--purple);border:none;border-radius:99px;color:#fff;font-family:inherit;font-weight:600;font-size:12px;padding:8px 14px;cursor:pointer}
+  .gd-stats{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+  .gd-st{flex:1;text-align:center;background:var(--sky-0);border-radius:12px;padding:8px 2px}
+  .gd-st b{display:block;font-family:'Fraunces',serif;font-size:16px;font-weight:500}
+  .gd-st span{font-size:9px;color:var(--ink-faint);font-weight:600}
+  .gd-st.ok b{color:var(--good)} .gd-st.low b{color:var(--warn)}
+  .gd-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .gd-chip{font-size:11px;background:var(--sky-0);border:1px solid var(--sky-3);border-radius:99px;padding:5px 11px;color:var(--ink-dim);cursor:pointer}
+  .gd-chip.used{text-decoration:line-through;opacity:.5}
+  .gd-note{font-size:10px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -193,6 +240,19 @@ html{zoom:1.5;overflow-x:hidden}
   <div class="fb-note">Dinners lean Korean — bulk soups + ready marinades · breakfast stays 🌯 Mex-American · graze keeps variety · up next: 🇯🇵 Japanese</div>
 
   <button class="cookbtn">🔥 Start a bulk cook session →</button>
+
+  <!-- THE GUIDE · baseline overlay -->
+  <div class="seclbl">The guide · your baseline <span class="n">tap a circle</span></div>
+  <div class="gd-wheel" id="gdWheel"></div>
+  <div class="gd-card" id="gdCard"></div>
+
+  <div class="seclbl">Today vs the baseline <span class="n">resets each day</span></div>
+  <div class="gd-rings" id="gdRings"></div>
+  <div class="gd-btns" id="gdBtns"></div>
+
+  <div class="seclbl">The week · Thursday is rescue + prep <span class="n">tap a day</span></div>
+  <div class="gd-week" id="gdWeek"></div>
+  <div class="gd-card" id="gdDay"></div>
 
   <!-- two week-wheels -->
   <div class="seclbl">The store · this week & next · tap a circle to mark one eaten</div>
@@ -646,6 +706,168 @@ html{zoom:1.5;overflow-x:hidden}
       addToPlan(b.getAttribute('data-t'),b.getAttribute('data-c'));
       b.textContent='added ✓'; b.disabled=true; setTimeout(function(){b.textContent='+ cook plan';b.disabled=false;},1100);
     });
+  })();
+
+  // ===== THE GUIDE · baseline overlay (nutrition work + weekly rhythm + budget) =====
+  (function(){
+    var $=function(id){return document.getElementById(id);};
+    function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d;}catch(e){return d;}}
+    function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+    function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x;}
+    function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x;}
+    function usd(n){return '$'+(Math.round(n*100)/100).toFixed(n%1?2:0);}
+
+    var PET=[
+      {k:'protein',em:'🥩',n:'Protein',h:'Protein floor',li:[
+        '<b>160 g a day</b> is the floor (range 145–165 g), from a 200-lb goal at 1.6–1.8 g per kg.',
+        'Break the fast after the gym with about <b>half the day’s protein</b> (around 80 g). The rest comes through work and the night meal.',
+        '<b>Lactose-free</b> base every time: isolate or lactose-free milk in the whey shake. Hemp shake with juice and a pinch of Celtic salt works as the mid-day top-up.',
+        'Protein goes on the plate first. Sauces and toppers come after.']},
+      {k:'water',em:'💧',n:'Water & fiber',h:'Water, salt and fiber',li:[
+        '<b>RO water only</b>, 3–4 liters a day. A Celtic salt crystal on the tongue first, then the water.',
+        '<b>Fiber twice a day</b>, morning and night, each with 16 oz of water and a pinch of salt. Take an extra dose 20 minutes before a low-fiber or starchy meal.',
+        'Use whole sugars (panela, rapadura, sucanat) in shakes instead of refined sugar.',
+        'You run your electrolytes by hand on RO water, so go by how you feel. Cramps, headaches, or lightheadedness on standing mean adjust.']},
+      {k:'rhythm',em:'⏱',n:'Rhythm',h:'Daily rhythm',li:[
+        'Fast through the morning and the gym. Break the fast with about half the protein.',
+        'Work noon to 8: graze and top up with the hemp shake.',
+        'Night: the heavier meal. Warm vegetable soup (root vegetables and greens in RO broth) is the ritual. Bone broth nightcap is optional.',
+        '<b>Acid rule:</b> vinegar and other sour items stay in the evening, at least an hour away from daytime stimulant doses.',
+        'Evening fiber dose goes last.']},
+      {k:'minerals',em:'🌱',n:'Minerals',h:'Minerals and labs',li:[
+        'Food first: pepitas, beef, eggs, beans and greens carry iron, zinc and magnesium.',
+        'Supplement only if labs show low. Ask your yearly physical for <b>ferritin</b> (iron stores), <b>zinc</b>, <b>magnesium</b> and <b>vitamin D</b>.',
+        'No elimination diets. Pumpkin seed oil for hair or prostate is unproven, so pepitas are for the minerals.']},
+      {k:'novelty',em:'🎲',n:'Novelty',h:'Novelty without chaos',li:[
+        '<b>Modular anchor system:</b> a predictable high-protein base plus a rotating flavor topper. The base stays, the topper changes.',
+        'Rotate the culture focus (Korean now, Japanese next) so no week repeats exactly. No fixed routine to fail at.',
+        'World Food Map: Asia is done. Next up is Mediterranean and Europe, Mesoamerica and South America, or Africa.',
+        'The 752-recipe library and the eight template levels below feed the Cook-next circles.']},
+      {k:'budget',em:'💵',n:'Budget',h:'Weekly food budget',li:[]}
+    ];
+    var sel='protein', daySel=null;
+
+    // ---------- wheel ----------
+    function drawWheel(){
+      var h='<div class="gd-hub"><b>MEC III</b><span>Matthew</span></div>';
+      PET.forEach(function(p,i){
+        var a=(-90+60*i)*Math.PI/180, x=150+104*Math.cos(a)-34, y=150+104*Math.sin(a)-34;
+        h+='<button class="gd-pet'+(p.k===sel?' on':'')+'" data-k="'+p.k+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px">'+p.em+'<small>'+p.n+'</small></button>';
+      });
+      $('gdWheel').innerHTML=h; fitWheel();
+    }
+    function fitWheel(){
+      var w=$('gdWheel'), pw=w.parentNode.clientWidth||300, k=Math.min(1,pw/310);
+      w.style.transformOrigin='top left';
+      w.style.transform=k<1?'scale('+k+')':'';
+      w.style.marginLeft=k<1?Math.max(0,(pw-300*k)/2)+'px':'auto';
+      w.style.marginBottom=k<1?(-300*(1-k))+'px':'';
+    }
+    window.addEventListener('resize',fitWheel);
+    $('gdWheel').addEventListener('click',function(e){var b=e.target.closest('.gd-pet');if(!b)return;sel=b.dataset.k;drawWheel();drawCard();});
+
+    // ---------- budget store ----------
+    var BK='chez-budget-v1';
+    var B=ld(BK,{weekly:0,spend:[],haul:[]});
+    function wkStart(){return iso(monday(new Date()));}
+    function wkSpend(){var s=wkStart();return B.spend.filter(function(x){return x.d>=s;});}
+    function wkHaul(){var s=wkStart();return B.haul.filter(function(x){return x.d>=s;});}
+    function sum(a,f){return a.reduce(function(t,x){return t+(+x[f]||0);},0);}
+
+    function budgetHTML(){
+      var sp=sum(wkSpend(),'a'), left=B.weekly-sp, rv=sum(wkHaul(),'v');
+      var h='<h4>Weekly food budget</h4>';
+      h+='<div class="gd-stats"><div class="gd-st"><b>'+(B.weekly?usd(B.weekly):'—')+'</b><span>Budget</span></div>'+
+         '<div class="gd-st"><b>'+usd(sp)+'</b><span>Spent</span></div>'+
+         '<div class="gd-st '+(B.weekly?(left>=0?'ok':'low'):'')+'"><b>'+(B.weekly?usd(left):'—')+'</b><span>Left</span></div>'+
+         '<div class="gd-st ok"><b>'+usd(rv)+'</b><span>Rescued</span></div></div>';
+      h+='<div class="gd-row"><input class="gd-in" id="bgW" type="number" inputmode="decimal" placeholder="Set weekly budget ($)" value="'+(B.weekly||'')+'"><button class="gd-go" id="bgWs">Save</button></div>';
+      h+='<div class="gd-sub">Log a purchase</div><div class="gd-row"><input class="gd-in" id="bgS" placeholder="Store"><input class="gd-in sm" id="bgA" type="number" inputmode="decimal" placeholder="$"><button class="gd-go" id="bgAs">Add</button></div>';
+      var ws=wkSpend().slice(-6).reverse();
+      if(ws.length){h+='<div class="gd-list">'+ws.map(function(x){return '<span class="gd-chip" data-sp="'+x.id+'" title="tap to remove">'+esc(x.s||'Purchase')+' '+usd(x.a)+'</span>';}).join('')+'</div>';}
+      h+='<div class="gd-note">Weeks run Monday to Sunday. “Rescued” is the estimated store value of the food you brought home from Joy’s Kitchen, so it stays out of the spend. Tap a purchase to remove it.</div>';
+      return h;
+    }
+    function bindBudget(card){
+      var ws=card.querySelector('#bgWs'); if(!ws)return;
+      ws.onclick=function(){B.weekly=Math.max(0,+card.querySelector('#bgW').value||0);sv(BK,B);drawCard();};
+      card.querySelector('#bgAs').onclick=function(){var a=+card.querySelector('#bgA').value;if(!(a>0))return;
+        B.spend.push({id:Date.now(),d:iso(new Date()),s:card.querySelector('#bgS').value.trim(),a:a});sv(BK,B);drawCard();};
+      card.addEventListener('click',function(e){var c=e.target.closest('[data-sp]');if(!c)return;
+        B.spend=B.spend.filter(function(x){return String(x.id)!==c.dataset.sp;});sv(BK,B);drawCard();});
+    }
+    function drawCard(){
+      var p=PET.filter(function(x){return x.k===sel;})[0], c=$('gdCard');
+      if(p.k==='budget'){c.innerHTML=budgetHTML();bindBudget(c);return;}
+      c.innerHTML='<h4>'+p.h+'</h4><ul>'+p.li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+    }
+
+    // ---------- today rings ----------
+    var DK='chez-guide-day-v1';
+    function today(){var t=ld(DK,null),k=iso(new Date());if(!t||t.d!==k){t={d:k,p:0,w:0,f:0,log:[]};sv(DK,t);}return t;}
+    function ring(id,pct,col,val,unit,label){
+      return '<div class="gd-ring"><div class="rg" id="'+id+'" style="--p:'+Math.min(100,pct)+';--c:'+col+'"><b>'+val+'<i>'+unit+'</i></b></div><div class="rl">'+label+'</div></div>';
+    }
+    function drawToday(){
+      var t=today();
+      $('gdRings').innerHTML=
+        ring('rgP',t.p/160*100,'var(--good)',t.p,'of 160 g','Protein')+
+        ring('rgW',t.w/3*100,'var(--selenite)',(Math.round(t.w*10)/10),'of 3–4 L','RO water')+
+        ring('rgF',t.f/2*100,'var(--amber)',t.f,'of 2','Fiber doses');
+      $('gdBtns').innerHTML=
+        '<button class="gd-b" data-a="p10">+10 g</button><button class="gd-b" data-a="p25">+25 g</button><button class="gd-b" data-a="p40">+40 g</button>'+
+        '<button class="gd-b" data-a="w">+½ L</button><button class="gd-b" data-a="f">+1 dose</button><button class="gd-b ghost" data-a="u">undo</button>';
+    }
+    $('gdBtns').addEventListener('click',function(e){var b=e.target.closest('.gd-b');if(!b)return;
+      var t=today(),a=b.dataset.a;
+      if(a==='p10'||a==='p25'||a==='p40'){var n=+a.slice(1);t.p+=n;t.log.push(['p',n]);}
+      else if(a==='w'){t.w+=0.5;t.log.push(['w',0.5]);}
+      else if(a==='f'){if(t.f<2){t.f+=1;t.log.push(['f',1]);}}
+      else if(a==='u'){var l=t.log.pop();if(l){t[l[0]]=Math.max(0,t[l[0]]-l[1]);}}
+      sv(DK,t);drawToday();});
+
+    // ---------- week strip ----------
+    var DAYS=[['M',1],['T',2],['W',3],['T',4],['F',5],['S',6],['S',0]];
+    function drawWeek(){
+      var td=new Date().getDay(), h='';
+      DAYS.forEach(function(d,i){
+        var thu=d[1]===4;
+        h+='<button class="gd-day'+(thu?' thu':'')+(d[1]===td?' today':'')+(daySel===d[1]?' on':'')+'" data-d="'+d[1]+'"><div class="dc">'+(thu?'🧺':'·')+'</div><span>'+d[0]+'</span></button>';
+      });
+      $('gdWeek').innerHTML=h;
+    }
+    function haulHTML(){
+      var hl=wkHaul(), rv=sum(hl,'v');
+      var h='<div class="gd-sub">Rescue haul · this week · '+usd(rv)+' est. value</div>';
+      h+='<div class="gd-row"><input class="gd-in" id="hlN" placeholder="Item from Joy’s Kitchen"><input class="gd-in sm" id="hlV" type="number" inputmode="decimal" placeholder="$ est."><button class="gd-go" id="hlAdd">Add</button></div>';
+      if(hl.length){h+='<div class="gd-list">'+hl.map(function(x){return '<span class="gd-chip'+(x.u?' used':'')+'" data-hl="'+x.id+'">'+esc(x.n)+(x.v?' · '+usd(x.v):'')+'</span>';}).join('')+'</div>'+
+        '<div class="gd-note">Tap an item when it is cooked or used. Perishables first, the rest goes to the freezer.</div>';}
+      return h;
+    }
+    function drawDay(){
+      var c=$('gdDay');
+      if(daySel==null){c.innerHTML='<div class="gd-note" style="margin:0">Tap a day. Thursday is the rescue and prep day.</div>';return;}
+      if(daySel===4){
+        c.innerHTML='<h4>Thursday · rescue + prep</h4><ul>'+
+          '<li><b>Morning:</b> the usual. Fasted gym, then break the fast with about half the day’s protein.</li>'+
+          '<li><b>Rescue run:</b> pick up from Joy’s Kitchen and log the haul below. The haul decides this week’s menu.</li>'+
+          '<li><b>Afternoon, main prep:</b> 1. sort the haul into use-first and freeze. 2. Cook the perishables into Cook-next circles. 3. Batch the soups and sauces. 4. Portion and label into the store.</li>'+
+          '<li><b>Night:</b> open for massage. Dinner is a ready portion from the store, protein first, so nothing needs cooking.</li></ul>'+haulHTML();
+        var ad=c.querySelector('#hlAdd');
+        ad.onclick=function(){var n=c.querySelector('#hlN').value.trim();if(!n)return;
+          B.haul.push({id:Date.now(),d:iso(new Date()),n:n,v:+c.querySelector('#hlV').value||0,u:false});sv(BK,B);drawDay();if(sel==='budget')drawCard();};
+        c.onclick=function(e){var x=e.target.closest('[data-hl]');if(!x)return;
+          B.haul.forEach(function(h){if(String(h.id)===x.dataset.hl)h.u=!h.u;});sv(BK,B);drawDay();};
+      } else {
+        c.onclick=null;
+        c.innerHTML='<h4>A regular day</h4><ul><li>Fasted gym, then break the fast with about half the protein.</li><li>Work noon to 8, grazing from the store with the mid-day shake.</li><li>Heavier meal at night. Acids stay in the evening, away from daytime doses.</li><li>No cooking needed: Thursday’s prep stocks the week.</li></ul>';
+      }
+    }
+    $('gdWeek').addEventListener('click',function(e){var b=e.target.closest('.gd-day');if(!b)return;daySel=+b.dataset.d;drawWeek();drawDay();});
+
+    daySel=(new Date().getDay()===4)?4:null;
+    drawWheel();drawCard();drawToday();drawWeek();drawDay();
   })();
 </script>
 </body>
