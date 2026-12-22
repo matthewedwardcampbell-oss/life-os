@@ -250,7 +250,7 @@ html{zoom:1.5;overflow-x:hidden}
   <div class="gd-rings" id="gdRings"></div>
   <div class="gd-btns" id="gdBtns"></div>
 
-  <div class="seclbl">The week · Thursday is rescue + prep <span class="n">tap a day</span></div>
+  <div class="seclbl" id="gdWkLbl">The week <span class="n">tap a day</span></div>
   <div class="gd-week" id="gdWeek"></div>
   <div class="gd-card" id="gdDay"></div>
 
@@ -828,14 +828,18 @@ html{zoom:1.5;overflow-x:hidden}
       sv(DK,t);drawToday();});
 
     // ---------- week strip ----------
+    var FK='chez-flow-v1', F=ld(FK,{r:2,d:4});
     var DAYS=[['M',1],['T',2],['W',3],['T',4],['F',5],['S',6],['S',0]];
+    var DN={1:'Monday',2:'Tuesday',3:'Wednesday',4:'Thursday',5:'Friday',6:'Saturday',0:'Sunday'};
     function drawWeek(){
       var td=new Date().getDay(), h='';
-      DAYS.forEach(function(d,i){
-        var thu=d[1]===4;
-        h+='<button class="gd-day'+(thu?' thu':'')+(d[1]===td?' today':'')+(daySel===d[1]?' on':'')+'" data-d="'+d[1]+'"><div class="dc">'+(thu?'🧺':'·')+'</div><span>'+d[0]+'</span></button>';
+      DAYS.forEach(function(d){
+        var r=d[1]===F.r, v=d[1]===F.d;
+        var ic=r&&v?'🧺📦':(r?'🧺':(v?'📦':'·'));
+        h+='<button class="gd-day'+((r||v)?' thu':'')+(d[1]===td?' today':'')+(daySel===d[1]?' on':'')+'" data-d="'+d[1]+'"><div class="dc">'+ic+'</div><span>'+d[0]+'</span></button>';
       });
       $('gdWeek').innerHTML=h;
+      $('gdWkLbl').innerHTML='The week · '+(F.r===F.d?DN[F.r]+' is rescue + delivery + prep':DN[F.r]+' rescue, '+DN[F.d]+' delivery + prep')+' <span class="n">tap a day</span>';
     }
     function haulHTML(){
       var hl=wkHaul(), rv=sum(hl,'v');
@@ -845,28 +849,41 @@ html{zoom:1.5;overflow-x:hidden}
         '<div class="gd-note">Tap an item when it is cooked or used. Perishables first, the rest goes to the freezer.</div>';}
       return h;
     }
+    function flowHTML(){
+      function opt(sv2){return [1,2,3,4,5,6,0].map(function(v){return '<option value="'+v+'"'+(v===sv2?' selected':'')+'>'+DN[v]+'</option>';}).join('');}
+      return '<div class="gd-sub">Your week shape</div><div class="gd-row"><label class="gd-note" style="margin:0">Joy’s Kitchen day <select class="gd-in" id="fR">'+opt(F.r)+'</select></label><label class="gd-note" style="margin:0">Delivery and prep day <select class="gd-in" id="fD">'+opt(F.d)+'</select></label></div>';
+    }
     function drawDay(){
       var c=$('gdDay');
-      if(daySel==null){c.innerHTML='<div class="gd-note" style="margin:0">Tap a day. Thursday is the rescue and prep day.</div>';return;}
-      if(daySel===4){
-        c.innerHTML='<h4>Thursday · rescue + prep</h4><ul>'+
-          '<li><b>Morning:</b> the usual. Fasted gym, then break the fast with about half the day’s protein.</li>'+
-          '<li><b>Rescue run:</b> pick up from Joy’s Kitchen and log the haul below. The haul decides this week’s menu.</li>'+
+      if(daySel==null){c.innerHTML='<div class="gd-note" style="margin:0">Tap a day. '+DN[F.r]+' is the rescue day and '+DN[F.d]+' is delivery and prep.</div>'+flowHTML();bindDay(c);return;}
+      var isR=daySel===F.r, isD=daySel===F.d, h='';
+      if(isR||isD){
+        h+='<h4>'+DN[daySel]+' · '+(isR&&isD?'rescue + delivery + prep':(isR?'Joy’s Kitchen rescue':'delivery + prep'))+'</h4><ul>'+
+          '<li><b>Morning:</b> the usual. Fasted gym, then break the fast with about half the day’s protein.</li>';
+        if(isR) h+='<li><b>Rescue run:</b> pick up from Joy’s Kitchen and log the haul below. The meat and protein you bring home anchor the week’s menu.</li>'+
+          '<li><b>Build the menu:</b> 1. List the protein from the haul. 2. Fill each day toward 160 g with the haul first. 3. Write down what is still missing. 4. Price that list in the comparison engine and order it for '+DN[F.d]+'. This can wait until the evening or the next day.</li>';
+        if(isD) h+='<li><b>Delivery:</b> the order built from the haul arrives. Check it against the list.</li>'+
           '<li><b>Afternoon, main prep:</b> 1. sort the haul into use-first and freeze. 2. Cook the perishables into Cook-next circles. 3. Batch the soups and sauces. 4. Portion and label into the store.</li>'+
-          '<li><b>Night:</b> open for massage. Dinner is a ready portion from the store, protein first, so nothing needs cooking.</li></ul>'+haulHTML();
-        var ad=c.querySelector('#hlAdd');
-        ad.onclick=function(){var n=c.querySelector('#hlN').value.trim();if(!n)return;
-          B.haul.push({id:Date.now(),d:iso(new Date()),n:n,v:+c.querySelector('#hlV').value||0,u:false});sv(BK,B);drawDay();if(sel==='budget')drawCard();};
-        c.onclick=function(e){var x=e.target.closest('[data-hl]');if(!x)return;
-          B.haul.forEach(function(h){if(String(h.id)===x.dataset.hl)h.u=!h.u;});sv(BK,B);drawDay();};
+          '<li><b>Night:</b> open for massage. Dinner is a ready portion from the store, protein first, so nothing needs cooking.</li>';
+        h+='</ul>';
+        if(isR) h+=haulHTML();
       } else {
-        c.onclick=null;
-        c.innerHTML='<h4>A regular day</h4><ul><li>Fasted gym, then break the fast with about half the protein.</li><li>Work noon to 8, grazing from the store with the mid-day shake.</li><li>Heavier meal at night. Acids stay in the evening, away from daytime doses.</li><li>No cooking needed: Thursday’s prep stocks the week.</li></ul>';
+        h+='<h4>A regular day</h4><ul><li>Fasted gym, then break the fast with about half the protein.</li><li>Work noon to 8, grazing from the store with the mid-day shake.</li><li>Heavier meal at night. Acids stay in the evening, away from daytime doses.</li><li>No cooking needed: '+DN[F.d]+'’s prep stocks the week.</li></ul>';
       }
+      c.innerHTML=h+flowHTML();
+      bindDay(c);
+    }
+    function bindDay(c){
+      var ad=c.querySelector('#hlAdd');
+      if(ad) ad.onclick=function(){var n=c.querySelector('#hlN').value.trim();if(!n)return;
+        B.haul.push({id:Date.now(),d:iso(new Date()),n:n,v:+c.querySelector('#hlV').value||0,u:false});sv(BK,B);drawDay();if(sel==='budget')drawCard();};
+      c.onclick=function(e){var x=e.target.closest('[data-hl]');if(!x)return;
+        B.haul.forEach(function(h){if(String(h.id)===x.dataset.hl)h.u=!h.u;});sv(BK,B);drawDay();};
+      c.onchange=function(e){var t=e.target;if(t.id==='fR'){F.r=+t.value;}else if(t.id==='fD'){F.d=+t.value;}else return;sv(FK,F);drawWeek();drawDay();};
     }
     $('gdWeek').addEventListener('click',function(e){var b=e.target.closest('.gd-day');if(!b)return;daySel=+b.dataset.d;drawWeek();drawDay();});
 
-    daySel=(new Date().getDay()===4)?4:null;
+    daySel=(new Date().getDay()===F.r||new Date().getDay()===F.d)?new Date().getDay():null;
     drawWheel();drawCard();drawToday();drawWeek();drawDay();
   })();
 </script>
