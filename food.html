@@ -176,8 +176,8 @@ html{zoom:1.5;overflow-x:hidden}
   .gd-card li b{color:var(--ink)}
   .gd-card .gd-sub{font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:11px 0 5px}
   .gd-rings{display:flex;justify-content:space-around;gap:6px}
-  .gd-ring{width:84px;text-align:center}
-  .gd-ring .rg{width:84px;height:84px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  .gd-ring{flex:1 1 0;min-width:0;max-width:84px;text-align:center}
+  .gd-ring .rg{width:100%;height:auto;aspect-ratio:1/1;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;
     background:conic-gradient(var(--c) calc(var(--p)*1%),var(--sky-2) 0)}
   .gd-ring .rg:before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--sky-0)}
   .gd-ring .rg b{position:relative;font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.05;text-align:center}
@@ -187,8 +187,8 @@ html{zoom:1.5;overflow-x:hidden}
   .gd-b{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--sky-3);background:var(--sky-1);color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;padding:0}
   .gd-b.ghost{color:var(--ink-faint)}
   .gd-week{display:flex;justify-content:space-between;gap:4px}
-  .gd-day{width:42px;text-align:center;cursor:pointer;background:none;border:none;color:var(--ink);font-family:inherit;padding:0}
-  .gd-day .dc{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--sky-3);background:var(--sky-1);display:flex;align-items:center;justify-content:center;font-size:17px}
+  .gd-day{flex:1 1 0;min-width:0;max-width:42px;text-align:center;cursor:pointer;background:none;border:none;color:var(--ink);font-family:inherit;padding:0}
+  .gd-day .dc{width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;border-radius:50%;border:1.5px solid var(--sky-3);background:var(--sky-1);display:flex;align-items:center;justify-content:center;font-size:15px}
   .gd-day.thu .dc{border-color:var(--amber);background:#2f2618}
   .gd-day.on .dc{box-shadow:0 0 0 3px rgba(164,135,218,.45)}
   .gd-day.today .dc{border-color:var(--good)}
@@ -851,7 +851,7 @@ html{zoom:1.5;overflow-x:hidden}
     }
     function flowHTML(){
       function opt(sv2){return [1,2,3,4,5,6,0].map(function(v){return '<option value="'+v+'"'+(v===sv2?' selected':'')+'>'+DN[v]+'</option>';}).join('');}
-      return '<div class="gd-sub">Your week shape</div><div class="gd-row"><label class="gd-note" style="margin:0">Joy’s Kitchen day <select class="gd-in" id="fR">'+opt(F.r)+'</select></label><label class="gd-note" style="margin:0">Delivery and prep day <select class="gd-in" id="fD">'+opt(F.d)+'</select></label></div>';
+      return '<div class="gd-sub">Your week shape</div><div class="gd-row"><label class="gd-note" style="margin:0;flex:1 1 0;min-width:0">Joy’s Kitchen day<select class="gd-in" style="width:100%;margin-top:4px" id="fR">'+opt(F.r)+'</select></label><label class="gd-note" style="margin:0;flex:1 1 0;min-width:0">Delivery and prep day<select class="gd-in" style="width:100%;margin-top:4px" id="fD">'+opt(F.d)+'</select></label></div>';
     }
     function drawDay(){
       var c=$('gdDay');
